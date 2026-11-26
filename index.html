@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бюджет семьи</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный домашний учёт с точностью финансового отчёта
+   IDEA: кухонная тетрадь КБЖУ, сшитая с магазинным чеком
+   PICTURE: крупный итог «нужный доход» на лимонной плашке и полоса структуры месяца
+   COLOUR and TYPE: базиликовый зелёный, лимонный акцент, томатный для предупреждений; Unbounded + Onest
+   LAYOUT: зелёная шапка с вкладками, рабочие таблицы и карточки в одну-две колонки */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1411);--ink:light-dark(#14201a,#e8f0eb);--mute:light-dark(#566760,#9fb3a8);
+--line:light-dark(#e1e7e3,#26332c);--card:light-dark(#f3f7f4,#17211c);--field:light-dark(#ffffff,#0b110e);
+--band:light-dark(#1f5c3f,#143a28);--bandink:#f2faf5;--lemon:#f5c83a;--tomato:light-dark(#c8391f,#ff7a5c);--ok:light-dark(#1f7a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Unbounded,Onest,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+header{background:var(--band);color:var(--bandink);padding:22px max(5vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.05;margin:0}
+.who{margin:6px 0 0;font-size:15px;opacity:.85}
+.st{font-size:13px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:18px auto 0;scrollbar-width:none}
+nav a{flex:none;color:var(--bandink);text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;opacity:.8}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 64px}
+section{margin-bottom:40px}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+h3{font-size:17px;line-height:1.2;margin:0}
+.hint{color:var(--mute);font-size:14px;margin:4px 0 14px;max-width:70ch}
+.note{background:var(--card);border-radius:12px;padding:12px 16px;font-size:15px}
+.lab{margin:14px 0 6px;font-size:14px;color:var(--mute)}
+.lab b{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.kf{background:var(--lemon);color:#18170f;border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;justify-content:center}
+.kf p{margin:0}.kf .lbl{font-weight:600}
+.big{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:10px 0 8px!important;white-space:nowrap}
+.big span{font:600 .38em Onest,sans-serif;margin-left:6px}
+.side{display:grid;gap:10px;align-content:start}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--card);border-radius:14px}
+.kv b,.r,.mo b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.inc{display:grid;gap:6px;font-size:14px;color:var(--mute);background:var(--card);border-radius:14px;padding:12px 16px}
+.inc p{margin:0;color:var(--ink);font-size:15px}
+.good{color:var(--ok)}.bad{color:var(--tomato)}
+.stackbar{display:flex;height:44px;border-radius:12px;overflow:hidden;background:var(--card);margin:6px 0 12px}
+.stackbar i{display:block;height:100%;transition:width .5s ease}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:8px}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+th.r,td.r{text-align:right}
+tfoot td{border-bottom:0;padding-top:10px}
+.legend td{padding:8px 6px}
+.scroll{overflow-x:auto}
+.prod{table-layout:fixed;width:100%;min-width:1100px}
+.prod td{padding:4px 4px}.prod input,.prod select{padding-inline:8px}
+.prod th{white-space:normal;line-height:1.2;vertical-align:bottom}
+.prod input,.prod select{width:100%}
+.prod td:first-child,.prod th:first-child{position:sticky;left:0;z-index:1;background:var(--bg)}
+.prod td:first-child{box-shadow:6px 0 6px -6px rgba(0,0,0,.25)}
+.scan{border:2px solid var(--lemon);margin-bottom:18px;max-width:860px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.scan .g4,.scan .g3x{margin-top:10px}.g3x{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g3x label,.scan .full{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.busy{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:600}.busy i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--band);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.busy i{animation:none}}
+.err{color:var(--tomato);font-weight:600;margin:10px 0}
+@media(max-width:600px){.g3x{grid-template-columns:minmax(0,1fr)}}
+.toolbar{margin-bottom:12px}.toolbar>.seg{flex:0 0 auto}.toolbar>input{flex:1 1 160px;max-width:280px}.toolbar>button{flex:0 0 auto}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+select{padding-right:4px}
+input.n{text-align:right;font-variant-numeric:tabular-nums}
+input.miss{border-color:var(--tomato)}
+input:disabled,select:disabled{opacity:.75}
+.sm{width:76px}.md{width:100px}
+:is(input,select,button,a,summary):focus-visible{outline:3px solid var(--lemon);outline-offset:1px}
+button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button.pri{background:var(--band);color:var(--bandink);border-color:transparent}
+button.x{min-width:44px;padding:0 8px;color:var(--mute);background:transparent;border-color:transparent;font-size:22px;line-height:1}
+button.armed{background:var(--tomato)!important;color:#fff!important;font-size:13px!important}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.col{display:grid;gap:8px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.cards.ex{grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr))}
+.card{background:var(--card);border-radius:18px;padding:18px}
+.head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.head .nm{font-weight:700;font-size:18px}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent);white-space:nowrap}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g2{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1fr);gap:8px}
+.g4 label,.g2 label,.full,.g3 label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.full{margin:10px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;background:var(--field)}
+.seg button{flex:1 0 auto;border:0;background:transparent;min-height:40px;padding:4px 10px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--bandink)}
+.pick{max-width:420px;margin:6px 0 16px}
+.tgt{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px}
+.tgt b{font-size:18px;font-variant-numeric:tabular-nums}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}
+details .g4{margin-top:10px}
+.mt{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.bar{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.bar i.lo{background:var(--lemon)}.bar i.hi{background:var(--tomato)}
+.mt b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mo{margin:12px 0 0;font-size:15px}
+.fl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:15px;padding:4px 0}.fl b{white-space:nowrap}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.recs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.recs li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;padding:14px 16px;border-radius:14px;background:var(--card);align-items:start}
+.recs b{display:block}.recs p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;color:#fff;background:#3a5f96}
+.tag.todo{background:color-mix(in srgb,var(--ink) 12%,transparent);color:var(--ink)}
+.tag.warn{background:#c8391f}.tag.save,.tag.ok{background:#1f7a4a}
+.sv{font-weight:700;white-space:nowrap;color:var(--ok);font-variant-numeric:tabular-nums}
+.feeds td:nth-child(2) input{width:84px}
+.warnt{color:var(--tomato);font-size:13px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1100px){.rgrid{grid-template-columns:minmax(0,1fr)}.rgrid aside{max-width:520px}.rgrid.dayg aside{order:-1}}
+.rat td:first-child{min-width:190px}.rat tfoot td:first-child{white-space:nowrap}.warnt{white-space:nowrap}
+.navgear{display:inline-flex!important;align-items:center;gap:6px;margin-left:auto}
+@media(max-width:440px){.navgear span{display:none}.navgear{padding-left:12px!important;padding-right:12px!important}nav{gap:0}nav a{padding:12px 10px;font-size:14px}}
+.setnav{margin:0 0 18px}.setlbl{font-size:13px;color:var(--mute);margin:0 0 8px}.setnav .seg{max-width:560px}.setnav .seg a{flex:1 1 0;min-width:0;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:9px 12px;border-radius:9px}.setnav .seg a[aria-current=page]{background:var(--band);color:var(--bandink)}
+.navset{display:inline-flex;align-items:flex-end;gap:2px;margin-left:auto;padding-left:14px;border-left:1px solid rgba(255,255,255,.18);flex:none}
+.navlbl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;opacity:.7;padding:0 6px 13px;white-space:nowrap}
+.navset a{font-size:14px;padding:10px 12px}
+.phead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.phead .tgt{font-size:14px}.phead .tgt b{font-size:16px}
+.pnext{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}.pnext.bad{color:var(--tomato)}
+.ptabs{max-width:640px;margin:0 0 16px}.ptabs .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tomato);vertical-align:middle}
+h3.sub{margin:22px 0 10px;font-size:18px}
+.wlist{display:grid;gap:4px;padding:10px}
+.wrow{all:unset;box-sizing:border-box;font:inherit;color:inherit;display:grid;grid-template-columns:76px minmax(0,1fr) 96px;grid-template-areas:'d b k' 'd m m';gap:2px 12px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;min-height:48px}
+.wrow:hover,.wrow.cur{background:var(--bg)}.wrow:focus-visible{outline:3px solid var(--lemon)}
+.wrow.today .wd{color:var(--ok)}
+.wd{grid-area:d;font-weight:600;font-size:14px}.wk{grid-area:k;text-align:right;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.wm{grid-area:m;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.wbar{grid-area:b;position:relative;height:12px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.wbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ok)}.wbar i.lo{background:var(--lemon)}.wbar i.hi{background:var(--tomato)}
+.wbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.6}
+.ckform .head select{width:auto;max-width:220px}
+.cks{font-size:14px}.cks td,.cks th{padding:6px 6px;white-space:nowrap}.cks small{font-size:12px}.cks .up{color:var(--tomato)}.cks .down{color:var(--ok)}
+.wchart{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:180px auto;gap:6px 10px;background:var(--card);border-radius:14px;padding:14px 16px}
+.wy{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--mute)}
+.wplot{position:relative;color:var(--ok)}.wplot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.wplot i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ok);border:2px solid var(--card)}
+.wx{grid-column:2;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.goalc{max-width:820px}
+.g3p{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.g3p label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+@media(max-width:600px){.g3p{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g3p label:last-child{grid-column:1/-1}}
+.wizard{max-width:860px}.wizard h2{font-size:clamp(24px,3.4vw,32px);margin:8px 0 10px}
+.lead{font-size:18px;line-height:1.5;max-width:60ch}
+.wzsteps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 18px;flex-wrap:wrap}
+.wzsteps li{font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--card);color:var(--mute)}
+.wzsteps li.cur{background:var(--band);color:var(--bandink)}.wzsteps li.done{color:var(--ok)}
+.wzlist{padding-left:20px;line-height:1.7;max-width:62ch}
+.wzcard{margin-bottom:12px}.wzcard .head .fld{flex:1}
+.wznav{margin-top:20px}
+.gsums{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.gsum{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px}
+.gcards{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+.gcard .head{margin-bottom:4px}
+.gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gstats>div{background:var(--bg);border-radius:12px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.gstats span{font-size:12px;color:var(--mute)}.gstats b{font-size:17px;font-variant-numeric:tabular-nums}.gstats small{font-size:12px;color:var(--mute)}
+.gprog{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:600}.gprog .bar{flex:1;height:12px}.gprog span{white-space:nowrap}
+.grecs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.grecs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;background:var(--bg);border-radius:12px;padding:10px 12px}
+.grecs b{display:block;font-size:15px}.grecs p{margin:2px 0 0;font-size:14px;color:var(--mute)}.grecs .mini{margin-top:8px}
+.btnlink{display:inline-block;margin-top:12px;font-weight:600;color:var(--ok)}
+@media(max-width:600px){.gstats{grid-template-columns:repeat(2,minmax(0,1fr))}.grecs li{grid-template-columns:minmax(0,1fr)}.grecs .tag{justify-self:start}}
+@media(max-width:600px){.wrow{grid-template-columns:62px minmax(0,1fr) 84px}.navset{padding-left:10px}.pnext{margin-left:0;width:100%}}
+.cb{position:relative}
+.cbl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:30;max-height:320px;overflow:auto;background:var(--field);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.22);padding:4px 0;min-width:260px}
+.cbg{font-size:12px;font-weight:700;color:var(--mute);padding:10px 14px 4px;text-transform:none}
+.cbo{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.cbo small{color:var(--mute);font-size:12px;white-space:nowrap}
+.cbo.act,.cbo:hover{background:color-mix(in srgb,var(--band) 14%,transparent)}
+.cbnew span{color:var(--ok);font-weight:600}.cbnew{flex-wrap:wrap}.cbnew small{white-space:normal}
+.pcs{display:flex;align-items:center;gap:8px;justify-content:flex-end}.pcs span{font-size:13px;color:var(--mute);white-space:nowrap}.pcs input{width:64px!important;flex:none}@media(max-width:700px){.pcs{justify-content:flex-start}}
+.eggn{gap:6px}.eggn .mini[aria-pressed=true]{background:var(--band);color:var(--bandink);border-color:transparent}
+.eggcmp{border-top:1px solid var(--line);margin:0;padding:10px 16px;font-size:14px;color:var(--mute);background:var(--bg)}.eggcmp b{color:var(--ok)}
+.gown{font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.gform .seg{flex:none}
+.gadd{border-top:1px solid var(--line);padding:10px 16px;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px}.gadd button{min-height:40px;padding:6px 14px;font-size:14px;background:var(--field)}
+.ghead{font-size:13px;font-weight:700;color:var(--mute);margin:18px 0 8px;letter-spacing:.02em}
+.plist .ghead:first-child{margin-top:0}
+.pgroup{border:1px solid var(--line);border-radius:16px;margin-bottom:10px;background:var(--card);overflow:hidden}
+.pgroup>summary{display:flex;align-items:center;gap:10px;padding:12px 16px;font-weight:700;font-size:17px;cursor:pointer;list-style:none;min-height:54px}
+.pgroup>summary::-webkit-details-marker{display:none}
+.pgroup>summary::after{content:'';margin-left:auto;flex:none;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.pgroup[open]>summary::after{transform:rotate(-135deg)}
+.gcount{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.gmiss{font-size:12px;font-weight:600;color:var(--tomato);white-space:nowrap}
+.prow{border-top:1px solid var(--line);background:var(--bg)}
+.psum{all:unset;box-sizing:border-box;font:inherit;color:inherit;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.7fr) auto;gap:2px 16px;align-items:center;width:100%;padding:12px 16px;cursor:pointer;min-height:52px}
+.psum:focus-visible{outline:3px solid var(--lemon);outline-offset:-3px}
+.pn{font-weight:600;min-width:0}.pn i{color:var(--mute)}
+.pm{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.pp{font-size:14px;font-weight:600;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--tomato) 15%,transparent);color:var(--tomato);white-space:nowrap}
+.prow.open{background:var(--field);box-shadow:inset 4px 0 0 var(--band)}
+.ped{padding:2px 16px 16px;display:grid;gap:12px}
+.g2e{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.g2e label,.ped .g4 label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.drv{display:grid;gap:4px;font-size:13px;color:var(--mute);align-content:end;padding-bottom:10px}.drv b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+button.danger{color:var(--tomato)}
+@media(max-width:600px){.psum{grid-template-columns:minmax(0,1fr) auto}.pm{grid-column:1/-1;grid-row:2}.g2e{grid-template-columns:minmax(0,1fr)}.pgroup>summary{font-size:16px}}
+.vh{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+label.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;min-height:44px;padding:8px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;user-select:none}
+label.btn.pri{background:var(--band);color:var(--bandink);border-color:transparent}
+label.btn:focus-visible{outline:3px solid var(--lemon);outline-offset:1px}
+.datebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}
+.datebar .dl{font-size:20px;min-width:0}
+.datebar .nav{min-width:44px;padding:0;font-size:24px;line-height:1}
+.strip{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.dchip{flex:none;display:grid;justify-items:center;min-width:50px;min-height:54px;padding:6px 4px;border-radius:12px;font-size:12px;font-weight:500;color:var(--mute)}
+.dchip b{font-size:17px;color:var(--ink)}
+.dchip.on{border-color:var(--ok);box-shadow:inset 0 -4px 0 var(--ok)}
+.dchip.cur{background:var(--band);border-color:transparent;color:var(--bandink)}.dchip.cur b{color:var(--bandink)}
+.dtools{align-items:end;margin-bottom:14px}
+.fld{display:grid;gap:4px;font-size:13px;color:var(--mute);flex:1 1 200px;max-width:340px}
+.meal{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.addm{min-height:40px;padding:6px 14px;font-size:14px;background:var(--field);margin-top:6px}
+.avg{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.gw{font-size:13px;line-height:1.35;color:var(--tomato);margin:6px 0 0}.mini{min-height:32px;padding:4px 10px;font-size:13px;border-radius:9px;margin-top:4px}.warnbox{border:1px solid var(--tomato)}.col button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.recs li{grid-template-columns:minmax(0,1fr)}.seg button{padding:4px 6px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.stackbar i{transition:none}}
+[hidden]{display:none!important}
+.feeds{display:block;width:100%}.feeds thead{display:none}.feeds tbody{display:block}
+.feeds td:first-child{grid-column:1/-1}
+.feeds td{text-align:left!important}.feeds td:nth-child(2) input{width:100%!important}.feeds td::before{font-weight:400}.feeds td:nth-child(3){text-align:right!important}
+.feeds tr{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
+.feeds td{display:block;border:0;padding:0}.feeds td:not(.nl)::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);margin-bottom:3px;white-space:nowrap}
+.feeds td:nth-child(3){padding-bottom:10px;font-weight:600;text-align:right}.feeds td:empty{display:none}
+.feeds td:first-child::before{content:'Корм';display:block;font-size:12px;color:var(--mute);margin-bottom:3px}
+.g2{grid-template-columns:minmax(0,1fr)!important}
+
+@media(max-width:700px){
+.cm td:first-child{min-width:0}
+.cm{min-width:0!important;table-layout:auto!important;font-size:15px;display:block;width:100%}
+.cm tbody,.cm tfoot{display:block}.cm colgroup{display:none}
+.cm thead{display:none}
+.cm tr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cm td{display:block;border:0!important;padding:0!important;position:static!important;box-shadow:none!important;background:none!important;text-align:left;font-variant-numeric:tabular-nums;order:3}
+.cm td:not(.nl)::before{content:attr(data-l);display:block;font-size:12px;line-height:1.3;color:var(--mute);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm td:empty{display:none}
+.cm td[colspan][colspan]{grid-column:1/-1}
+.cm td[colspan]::before{display:none}
+.cm .sm,.cm .md{width:100%}
+.cm td:first-child{grid-column:1/11;order:0}
+.cm td:last-child.nl{grid-column:11/13;order:0;justify-self:end}
+.cm tr:has(td:last-child:empty) td:first-child,.cm tfoot td:first-child{grid-column:1/-1}
+.prod.cm td:nth-child(2){grid-column:1/-1;order:1}
+.prod.cm td:nth-child(n+3):nth-child(-n+6){grid-column:span 3;order:2}
+.prod.cm td:nth-child(7),.prod.cm td:nth-child(8){grid-column:span 6;order:3}
+.prod.cm td:nth-child(n+9):nth-child(-n+11){grid-column:span 4;order:4;font-size:14px}
+.rat.cm td:nth-child(2){grid-column:span 6;order:1}
+.rat.cm td:nth-child(7){grid-column:span 6;order:2;align-self:end;padding-bottom:10px!important;font-weight:600}
+.rat.cm td:nth-child(n+3):nth-child(-n+6){grid-column:span 3;order:3}
+.rat.cm tfoot td:nth-child(7){grid-column:1/-1;order:4;padding-bottom:0!important}
+.exp.cm td:nth-child(2){grid-column:span 5;order:1}
+.exp.cm td:nth-child(3){grid-column:span 3;order:2}
+.exp.cm td:nth-child(4){grid-column:span 4;order:3;align-self:end;padding-bottom:10px!important;font-weight:600}
+.feeds.cm td:nth-child(2),.feeds.cm td:nth-child(3){grid-column:span 6;order:1}
+.feeds.cm td:nth-child(3){align-self:end;padding-bottom:10px!important}
+}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack .sm,.stack .md{width:100%}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.cm td:not([data-l]),.feeds td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header>
+  <div class="top">
+    <div><h1>Бюджет семьи</h1><p class="who" id="who">Планнер расходов и питания</p></div>
+    <span class="st" id="st">Загрузка…</span>
+  </div>
+  <nav id="nav" aria-label="Разделы"></nav>
+</header>
+<main id="view"></main>
+<input type="file" id="scanCam" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
+<input type="file" id="impFile" class="vh" accept="application/json,.json" tabindex="-1" aria-hidden="true">
+<input type="file" id="scanPick" class="vh" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+<script>
+{
+const view=document.getElementById('view'),nav=document.getElementById('nav'),stEl=document.getElementById('st');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:0};
+const fmt=(n,d=0)=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:d}).format(n||0);
+const rub=n=>fmt(Math.round(n||0))+' ₽';
+const uid=p=>p+'_'+Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+
+const DEF_SET={days:30.4,reservePct:10,savingsPct:10,taxPct:13,income:0,goals:{cut:{k:-15,p:10,f:-5},keep:{k:0,p:0,f:0},bulk:{k:10,p:10,f:0}}};
+const GOALS=[['cut','Похудение'],['keep','Удержание'],['bulk','Набор']];
+const goalName=g=>(GOALS.find(x=>x[0]===g)||GOALS[1])[1];
+const ACT=[[1.2,'Минимальная, сидячая работа'],[1.375,'Лёгкая: 1–3 тренировки в неделю'],[1.55,'Средняя: 3–5 тренировок'],[1.725,'Высокая: 6–7 тренировок']];
+const DOGF=[[1,'Снижение веса (по назначению врача)'],[1.4,'Склонна к полноте, малоактивна'],[1.6,'Кастрирован / стерилизована'],[1.8,'Не кастрирован, активный']];
+const petF=m=>m.species==='dog'?DOGF:CATF;
+const CATF=[[0.8,'Снижение веса (по назначению врача)'],[1,'Склонен к полноте, малоактивный'],[1.2,'Кастрирован / стерилизована'],[1.4,'Не кастрирован, активный']];
+const SECS=[['fixed','Обязательные платежи'],['supp','БАДы'],['tests','Анализы и здоровье'],['pets','Питомцы: наполнитель, ветеринар'],['other','Прочее']];
+const PGROUPS=['Мясо и птица','Рыба','Яйца','Молочное','Крупы и хлеб','Бобовые','Овощи','Фрукты и ягоды','Орехи и масла','Напитки','Прочее'];
+const CGROUPS=['Сухой корм','Влажный корм','Лакомства'];
+const COLORS={people:'#2f8a57',cats:'#9cc25e',fixed:'#3a5f96',supp:'#f2b631',tests:'#e2492f',pets:'#b98a4e',other:'#8a8f98',reserve:'#c9bfa8',save:'#16402c'};
+const LS_KEY='family-budget-v1';
+const DOCS=['settings','members','products','rations','expenses','checkins'];
+const MEALS={b:'Завтрак',s1:'Перекус (утро)',l:'Обед',s2:'Перекус',d:'Ужин',s3:'Перекус (вечер)',all:'Весь день'};
+const MEAL_ORDER=['b','s1','l','s2','d','s3','all'];
+const PLANS={0:['all'],2:['b','d'],3:['b','l','d'],4:['b','l','s2','d'],5:['b','s1','l','s2','d'],6:['b','s1','l','s2','d','s3']};
+const PLAN_OPTS=[['0','Без разбивки — весь день списком'],['2','2 — завтрак, ужин'],['3','3 — завтрак, обед, ужин'],['4','4 — завтрак, обед, перекус, ужин'],['5','5 — плюс два перекуса'],['6','6 — плюс три перекуса']];
+const planN=m=>m.mealsN==null||m.mealsN===''?4:num(m.mealsN);
+const mealPlan=m=>PLANS[planN(m)]||PLANS[4];
+const pad2=n=>String(n).padStart(2,'0');
+const dstr=t=>`${t.getFullYear()}-${pad2(t.getMonth()+1)}-${pad2(t.getDate())}`;
+const today=()=>dstr(new Date());
+const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
+const WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dparts=s=>{const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()}};
+const dlabel=s=>{const t=dparts(s);return `${WD[t.w]}, ${t.d} ${MON[t.m-1]}${t.y!==new Date().getFullYear()?' '+t.y:''}`+(s===today()?' · сегодня':'')};
+const EGG_CATS=[['СВ','СВ — высшая, от 75 г',77],['С0','С0 — отборная, 65–74,9 г',70],['С1','С1 — первая, 55–64,9 г',60],['С2','С2 — вторая, 45–54,9 г',50],['С3','С3 — третья, 35–44,9 г',40]];
+const EDIBLE=0.88;
+const isPcs=p=>!!p&&p.group==='Яйца';
+const eggMass=p=>{const c=num(p.count),w=num(p.packW);if(c>0&&w>0)return w/c;const e=EGG_CATS.find(x=>x[0]===p.cat);return e?e[2]:60};
+const pcsG=p=>eggMass(p)*EDIBLE;
+const packG=p=>!p?0:isPcs(p)?(num(p.count)||10)*pcsG(p):num(p.pack);
+const gOf=(r,p)=>p&&isPcs(p)?(r.n!=null&&r.n!==''?num(r.n):num(r.g)/pcsG(p))*pcsG(p):num(r.g);
+const pcsOf=(r,p)=>r.n!=null&&r.n!==''?num(r.n):Math.round(num(r.g)/pcsG(p)*2)/2;
+const rowFilled=r=>r.pid&&(num(r.g)>0||num(r.n)>0);
+function normDay(d,date){const by={};const src=d&&d.by&&typeof d.by==='object'?d.by:{};for(const mid in src){const o=src[mid];if(!o||typeof o!=='object')continue;by[mid]={};for(const k of MEAL_ORDER)if(Array.isArray(o[k]))by[mid][k]=o[k].filter(x=>x&&typeof x==='object').map(x=>{const o={pid:String(x.pid||''),g:num(x.g)};if(x.n!=null&&x.n!=='')o.n=num(x.n);return o})}return {date,by}}
+const dayHas=(date,mid)=>{const o=S.days[date]&&S.days[date].by[mid];return !!o&&MEAL_ORDER.some(k=>(o[k]||[]).some(rowFilled))};
+
+const STARTER_PRODUCTS=[{"c": 0.4, "f": 1.9, "group": "Мясо и птица", "id": "p01", "k": 113, "name": "Куриное филе", "p": 23.6, "pack": 1000, "price": 485, "who": "people"}, {"c": 0, "f": 0.7, "group": "Мясо и птица", "id": "p02", "k": 84, "name": "Филе индейки", "p": 19.2, "pack": 0, "price": 0, "who": "people"}, {"c": 0, "f": 20, "group": "Мясо и птица", "id": "p03", "k": 254, "name": "Говяжий фарш", "p": 17.2, "pack": 0, "price": 0, "who": "people"}, {"c": 0, "f": 0.9, "group": "Рыба", "id": "p04", "k": 72, "name": "Минтай", "p": 15.9, "pack": 0, "price": 0, "who": "people"}, {"c": 0, "f": 13.1, "group": "Рыба", "id": "p05", "k": 202, "name": "Сёмга", "p": 21.6, "pack": 0, "price": 0, "who": "people"}, {"c": 0.7, "cat": "С1", "count": 10, "f": 11.5, "group": "Яйца", "id": "p06", "k": 157, "name": "Яйца куриные С1", "p": 12.7, "pack": 0, "price": 100, "who": "people"}, {"c": 1.8, "f": 5, "group": "Молочное", "id": "p07", "k": 121, "name": "Творог 5%", "p": 17.2, "pack": 0, "price": 0, "who": "people"}, {"c": 4.7, "f": 2.5, "group": "Молочное", "id": "p08", "k": 52, "name": "Молоко 2,5%", "p": 2.8, "pack": 0, "price": 0, "who": "people"}, {"c": 4, "f": 1, "group": "Молочное", "id": "p09", "k": 40, "name": "Кефир 1%", "p": 3, "pack": 0, "price": 0, "who": "people"}, {"c": 0.3, "f": 29.5, "group": "Молочное", "id": "p10", "k": 363, "name": "Сыр твёрдый", "p": 24.1, "pack": 0, "price": 0, "who": "people"}, {"c": 57.1, "f": 3.3, "group": "Крупы и хлеб", "id": "p11", "k": 308, "name": "Гречка", "p": 12.6, "pack": 0, "price": 0, "who": "people"}, {"c": 78.9, "f": 0.7, "group": "Крупы и хлеб", "id": "p12", "k": 344, "name": "Рис белый", "p": 6.7, "pack": 0, "price": 0, "who": "people"}, {"c": 59.5, "f": 6.1, "group": "Крупы и хлеб", "id": "p13", "k": 352, "name": "Овсяные хлопья", "p": 12.3, "pack": 0, "price": 0, "who": "people"}, {"c": 69.7, "f": 1.1, "group": "Крупы и хлеб", "id": "p14", "k": 337, "name": "Макароны из твёрдых сортов", "p": 10.4, "pack": 0, "price": 0, "who": "people"}, {"c": 46.3, "f": 1.5, "group": "Бобовые", "id": "p15", "k": 295, "name": "Чечевица", "p": 24, "pack": 0, "price": 0, "who": "people"}, {"c": 16.3, "f": 0.4, "group": "Овощи", "id": "p16", "k": 77, "name": "Картофель", "p": 2, "pack": 0, "price": 0, "who": "people"}, {"c": 4.7, "f": 0.1, "group": "Овощи", "id": "p17", "k": 27, "name": "Капуста белокочанная", "p": 1.8, "pack": 0, "price": 0, "who": "people"}, {"c": 6.9, "f": 0.1, "group": "Овощи", "id": "p18", "k": 35, "name": "Морковь", "p": 1.3, "pack": 0, "price": 0, "who": "people"}, {"c": 2.8, "f": 0.1, "group": "Овощи", "id": "p19", "k": 15, "name": "Огурцы", "p": 0.8, "pack": 0, "price": 0, "who": "people"}, {"c": 3.7, "f": 0.2, "group": "Овощи", "id": "p20", "k": 20, "name": "Помидоры", "p": 1.1, "pack": 0, "price": 0, "who": "people"}, {"c": 9.8, "f": 0.4, "group": "Фрукты и ягоды", "id": "p21", "k": 47, "name": "Яблоки", "p": 0.4, "pack": 0, "price": 0, "who": "people"}, {"c": 21.8, "f": 0.2, "group": "Фрукты и ягоды", "id": "p22", "k": 96, "name": "Бананы", "p": 1.5, "pack": 0, "price": 0, "who": "people"}, {"c": 0, "f": 99.8, "group": "Орехи и масла", "id": "p23", "k": 898, "name": "Масло оливковое", "p": 0, "pack": 0, "price": 0, "who": "people"}, {"c": 0.8, "f": 82.5, "group": "Орехи и масла", "id": "p24", "k": 748, "name": "Масло сливочное 82,5%", "p": 0.5, "pack": 0, "price": 0, "who": "people"}, {"c": 11.1, "f": 60.8, "group": "Орехи и масла", "id": "p25", "k": 656, "name": "Грецкие орехи", "p": 16.2, "pack": 0, "price": 0, "who": "people"}, {"c": 0, "f": 0, "group": "Сухой корм", "id": "p_dry", "k": 0, "name": "ALPHAPET", "p": 0, "pack": 0, "price": 0, "who": "cats"}, {"c": 0, "f": 0, "group": "Влажный корм", "id": "p_wet", "k": 0, "name": "Влажный корм", "p": 0, "pack": 0, "price": 0, "who": "cats"}, {"c": 0, "f": 0, "group": "Мясо и птица", "id": "p_gyh0zbl", "k": 0, "name": "Оленина", "p": 0, "pack": 0, "price": 0, "who": "people"}, {"c": 0.7, "cat": "СВ", "count": 10, "f": 11.5, "group": "Яйца", "id": "p_5ib2q71", "k": 157, "name": "Яйца куриные СВ", "p": 12.7, "pack": 0, "price": 150, "who": "people"}, {"c": 0.7, "cat": "С0", "count": 10, "f": 11.5, "group": "Яйца", "id": "p_j5j8ass", "k": 157, "name": "Яйца куриные С0", "p": 12.7, "pack": 0, "price": 120, "who": "people"}, {"c": 0.7, "cat": "С2", "count": 10, "f": 11.5, "group": "Яйца", "id": "p_3otdpec", "k": 157, "name": "Яйца куриные С2", "p": 12.7, "pack": 0, "price": 80, "who": "people"}, {"c": 0.7, "cat": "С3", "count": 10, "f": 11.5, "group": "Яйца", "id": "p_mn1wxyd", "k": 157, "name": "Яйца куриные С3", "p": 12.7, "pack": 0, "price": 0, "who": "people"}, {"c": 0, "f": 0, "group": "Прочее", "id": "p_55aq5vn", "k": 0, "name": "топпинг шоколадный", "p": 0, "pack": 0, "price": 0, "who": "people"}, {"c": 0, "f": 0, "group": "Молочное", "id": "p_s7cni4s", "k": 0, "name": "сливки 10%", "p": 0, "pack": 0, "price": 0, "who": "people"}];
+function starter(){
+  return {settings:{...clone(DEF_SET),onboarded:false},members:{list:[]},products:{list:clone(STARTER_PRODUCTS),groups:[]},rations:{by:{}},checkins:{by:{}},
+    expenses:{list:[['fixed','Квартплата',1],['fixed','Интернет',1],['fixed','Мобильная связь',1]].map((x,i)=>({id:'e'+(i+1),sec:x[0],name:x[1],amount:0,every:x[2]}))}};
+}
+
+function norm(n,d){
+  d=d?clone(d):{};
+  if(n==='settings'){const g=d.goals||{};return {...DEF_SET,...d,goals:Object.fromEntries(GOALS.map(([k])=>[k,{...DEF_SET.goals[k],...(g[k]||{})}]))}}
+  if(n==='rations'||n==='checkins'){const by={};if(d.by&&typeof d.by==='object')for(const k in d.by)by[k]=Array.isArray(d.by[k])?d.by[k].filter(x=>x&&typeof x==='object'):[];return {by}}
+  const o={list:Array.isArray(d.list)?d.list.filter(x=>x&&typeof x==='object'):[]};
+  if(n==='products')o.groups=Array.isArray(d.groups)?d.groups.filter(x=>x&&typeof x==='object'&&x.name).map(x=>({id:String(x.id||''),name:String(x.name).slice(0,40),pets:!!x.pets})):[];
+  return o;
+}
+let S={settings:norm('settings'),members:norm('members'),products:norm('products'),rations:norm('rations'),expenses:norm('expenses'),checkins:norm('checkins'),days:{}};
+let curDate=today(),dayUnsub=null;
+const openD=new Set(),closedG=new Set(),seenG=new Set(),grpForm={open:false,pets:false,name:'',err:''};let flash='',editP=null;let sampleFn=null,maxImg=3;const scan={open:false,busy:false,files:[],urls:[],result:null,err:'',ok:'',ctl:null};let mode='loading',db=null,readonly=false,note='',pf='all',q='',curM=null,focusAfter=null;
+
+/* ---------- расчёты ---------- */
+function target(m){
+  const b=m.base||{},K=num(b.k);if(!K)return null;
+  const g=S.settings.goals[m.goal||'keep']||{k:0,p:0,f:0};
+  const adj=Math.max(-25,Math.min(25,num(m.adj))),k=K*(1+num(g.k)/100)*(1+adj/100),p=num(b.p)*(1+num(g.p)/100),f=num(b.f)*(1+num(g.f)/100);
+  const c=Math.max(0,num(b.c)+((k-K)-4*(p-num(b.p))-9*(f-num(b.f)))/4);
+  return {k,p,f,c};
+}
+const kcalFloor=m=>m.sex==='m'?1500:1200;
+const per100x=p=>p&&packG(p)>0?num(p.price)/packG(p)*100:0;
+function dayTotals(ds,mid,P){const mm=S.days[ds]&&S.days[ds].by[mid];if(!mm)return null;const items=MEAL_ORDER.flatMap(k=>mm[k]||[]).filter(rowFilled);if(!items.length)return null;
+  return items.reduce((a,r)=>{const p=P[r.pid];if(!p)return a;const g=gOf(r,p);a.k+=g/100*num(p.k);a.p+=g/100*num(p.p);a.f+=g/100*num(p.f);a.c+=g/100*num(p.c);a.cost+=g/100*per100x(p);return a},{k:0,p:0,f:0,c:0,cost:0})}
+const weekStart=ds=>addDays(ds,-((dparts(ds).w+6)%7));
+const dBetween=(a,b)=>{const A=dparts(a),B=dparts(b);return Math.round((new Date(B.y,B.m-1,B.d)-new Date(A.y,A.m-1,A.d))/864e5)};
+const MEAS=[['weight','Вес','кг'],['waist','Талия','см'],['hips','Бёдра','см'],['chest','Грудь','см'],['arm','Рука','см'],['thigh','Бедро','см']];
+const checks=m=>(S.checkins.by[m.id]||[]).filter(e=>isDate(e.date)).slice().sort((a,b)=>a.date<b.date?-1:1);
+const freqDays=m=>m.checkFreq==='month'?30:7;
+function nextDue(m){const L=checks(m);return L.length?addDays(L[L.length-1].date,freqDays(m)):null}
+const shortD=ds=>dlabel(ds).split(' · ')[0];
+const sg=(v,d=0)=>{const r=+(+v||0).toFixed(d);return r>0?'+'+fmt(r,d):r<0?'−'+fmt(-r,d):'0'};
+function checkAnalysis(m){
+  const L=checks(m).filter(e=>num(e.weight)>0),t=target(m);
+  if(L.length<2)return {state:'need',text:L.length?'Нужен ещё один замер веса, чтобы увидеть динамику.':'Внесите первый замер веса и обхватов — по ним появятся выводы.'};
+  const last=L[L.length-1],ref=[...L].reverse().find(e=>dBetween(e.date,last.date)>=13)||L[0],days=dBetween(ref.date,last.date);
+  if(days<6)return {state:'short',text:'Между замерами меньше недели. Вес колеблется день ото дня — сравнивать лучше через 7 дней и больше.'};
+  const dw=num(last.weight)-num(ref.weight),rate=dw/num(ref.weight)*100/days*7,dwaist=num(last.waist)&&num(ref.waist)?num(last.waist)-num(ref.waist):null;
+  const P=Object.fromEntries(S.products.list.map(p=>[p.id,p]));let sum=0,n=0;for(let i=0;i<days;i++){const tt=dayTotals(addDays(ref.date,i),m.id,P);if(tt){sum+=tt.k;n++}}
+  if(n<3){sum=0;n=0;for(let i=1;i<=14;i++){const tt=dayTotals(addDays(today(),-i+1),m.id,P);if(tt){sum+=tt.k;n++}}}
+  const per=`С ${shortD(ref.date)}: ${sg(dw,1)} кг за ${days} дн. (${sg(rate,2)}% в неделю)`;
+  const base={rate,days,dw,dwaist,ref,last,logged:n};
+  const note=n<3?' Дневник почти не заполнен — вывод приблизительный, проверить соблюдение нормы нельзя.':'';
+  if(t&&n>=3){const a=sum/n/t.k;if(Math.abs(a-1)>0.1)return {...base,state:'adh',text:`${per}. В среднем вы ели ${fmt(a*100)}% нормы — сначала 1–2 недели держитесь нормы, менять её пока рано.`}}
+  const goal=m.goal||'keep';let adj=0,why='';
+  if(goal==='cut'){if(rate>-0.25){if(dwaist!=null&&dwaist<=-1)return {...base,state:'recomp',text:`${per}, но талия −${fmt(-dwaist,1)} см: меняется состав тела. Оставьте норму ещё на 1–2 недели.${note}`};adj=-5;why='вес почти не снижается'}else if(rate<-1){adj=5;why='вес уходит быстрее 1% в неделю — так теряются и мышцы'}}
+  else if(goal==='bulk'){if(rate<0.1){adj=5;why='вес почти не растёт'}else if(rate>0.6){adj=-5;why='вес растёт слишком быстро — вероятно, за счёт жира'}}
+  else{if(rate>0.25){adj=-5;why='вес растёт'}else if(rate<-0.25){adj=5;why='вес снижается'}}
+  if(!adj)return {...base,state:'ok',text:`${per}. Темп соответствует цели «${goalName(goal).toLowerCase()}» — норму менять не нужно.${note}`};
+  if(adj<0&&t&&t.k*0.95<kcalFloor(m))return {...base,state:'floor',text:`${per}: ${why}. Опускать калории ниже ${kcalFloor(m)} ккал не стоит — лучше добавить активности или обсудить план с врачом.`};
+  return {...base,state:'adjust',adj,text:`${per}: ${why}. Предлагаю ${adj>0?'увеличить':'уменьшить'} калории на ${Math.abs(adj)}% и проверить снова через ${m.checkFreq==='month'?'месяц':'1–2 недели'}.${note}`};
+}
+const sumRows=rows=>rows.reduce((a,x)=>({k:a.k+x.k,p:a.p+x.pr,f:a.f+x.f,c:a.c+x.c,cost:a.cost+x.cost}),{k:0,p:0,f:0,c:0,cost:0});
+function calc(){
+  const st=S.settings,D=num(st.days)||30.4;
+  const P=Object.fromEntries(S.products.list.map(p=>[p.id,p]));
+  const per100=p=>p&&packG(p)>0?num(p.price)/packG(p)*100:0;
+  const people=[],cats=[];
+  for(const m of S.members.list){
+    if(m.kind==='cat'){
+      const w=num(m.weight),kcal=w>0?70*Math.pow(w,0.75)*(num(m.factor)||1.2):0;
+      let day=0,shareSum=0;
+      const feeds=(m.feeds||[]).map(fd=>{const p=P[fd.pid],sh=num(fd.share);shareSum+=sh;const k=p?num(p.k):0;const g=k>0?kcal*sh/100/k*100:0;const c=g/100*per100(p);day+=c;return {p,sh,g,c,noK:!!p&&!k}});
+      cats.push({m,kcal,feeds,shareSum,day,month:day*D});
+    }else{
+      const t=target(m);
+      const rowOf=r=>{const p=P[r.pid],g=gOf(r,p),x=v=>p?g/100*num(v):0;return {r,p,g,k:x(p&&p.k),pr:x(p&&p.p),f:x(p&&p.f),c:x(p&&p.c),cost:g/100*per100(p)}};
+      const dm=(S.days[curDate]&&S.days[curDate].by[m.id])||{},meals={};
+      for(const k of MEAL_ORDER)if(Array.isArray(dm[k]))meals[k]=dm[k].map(rowOf);
+      const rows=Object.values(meals).flat(),tot=sumRows(rows);
+      const td=today(),from=addDays(td,-29),agg={};let n=0;
+      for(const ds in S.days){if(ds<from||ds>td)continue;const mm=S.days[ds].by[m.id];if(!mm)continue;
+        const items=MEAL_ORDER.flatMap(k=>mm[k]||[]).filter(rowFilled);if(!items.length)continue;n++;for(const r of items)agg[r.pid]=(agg[r.pid]||0)+gOf(r,P[r.pid])}
+      let avgRows,avgSrc;
+      if(n){avgRows=Object.entries(agg).map(([pid,g])=>rowOf({pid,g:g/n}));avgSrc='days'}
+      else{avgRows=(S.rations.by[m.id]||[]).map(rowOf);avgSrc=avgRows.length?'template':'none'}
+      const avg=sumRows(avgRows);
+      people.push({m,t,meals,rows,tot,avgRows,avg,avgN:n,avgSrc,month:avg.cost*D});
+    }
+  }
+  const sec=Object.fromEntries(SECS.map(([k])=>[k,0]));
+  for(const e of S.expenses.list){if(sec[e.sec]==null)continue;sec[e.sec]+=num(e.amount)/(num(e.every)||1)}
+  const foodP=people.reduce((a,x)=>a+x.month,0),foodC=cats.reduce((a,x)=>a+x.month,0);
+  const base=foodP+foodC+Object.values(sec).reduce((a,b)=>a+b,0);
+  const reserve=base*num(st.reservePct)/100,spend=base+reserve;
+  const net=spend/(1-Math.min(Math.max(num(st.savingsPct),0),90)/100);
+  const gross=net/(1-Math.min(Math.max(num(st.taxPct),0),90)/100);
+  return {D,P,per100,people,cats,sec,foodP,foodC,base,reserve,spend,net,save:net-spend,gross};
+}
+function parts(R){
+  return [['people','Продукты',R.foodP],['cats','Корм для питомцев',R.foodC],...SECS.map(([k,l])=>[k,l,R.sec[k]||0]),['reserve','Резерв на непредвиденное',R.reserve],['save','Накопления',R.save]].filter(x=>x[2]>=0.5);
+}
+function recs(R){
+  const out=[],add=(lvl,title,text,save=0)=>out.push({lvl,title,text,save});
+  const pp=S.products.list,people=R.people;
+  const noNorm=people.filter(x=>!x.t).map(x=>x.m.name);
+  if(noNorm.length)add('todo','Внесите нормы КБЖУ',`Нет базовой нормы: ${noNorm.join(', ')}. «Питание» › «Цель и норма».`);
+  const noPrice=pp.filter(p=>!(num(p.price)>0&&packG(p)>0));
+  if(noPrice.length)add('todo','Укажите цены продуктов',`Без цены или веса упаковки: ${noPrice.length} из ${pp.length}. Пока стоимость питания занижена.`);
+  const badG=pp.filter(p=>!groupOk(p));
+  if(badG.length)add('todo','Проверьте группы продуктов',`В неподходящей группе: ${badG.map(p=>p.name||'без названия').join(', ')}. Исправить можно одной кнопкой на вкладке «Продукты».`);
+  const noW=R.cats.filter(c=>!num(c.m.weight)).map(c=>c.m.name);
+  if(noW.length)add('todo','Вес питомцев',`Укажите вес: ${noW.join(', ')}. От него считается суточная калорийность корма.`);
+  for(const c of R.cats){
+    if(c.feeds.some(f=>f.noK))add('todo',`Калорийность корма — ${c.m.name}`,'У корма не указана калорийность на 100 г (она есть на упаковке).');
+    if(!c.feeds.some(f=>f.p))add('todo',`Корм — ${c.m.name}`,'Выберите корм: «Настройки» › «Семья и питомцы».');
+    else if(Math.abs(c.shareSum-100)>0.5)add('warn',`Доли корма — ${c.m.name}`,`Сумма долей ${fmt(c.shareSum)}% вместо 100%.`);
+  }
+  for(const x of people){const m=x.m,L=checks(m),due=nextDue(m),an=checkAnalysis(m);
+    if(!L.length)add('todo',`Замеры — ${m.name}`,'Внесите вес и обхваты: по ним приложение будет подсказывать, нужно ли менять норму. «Питание» › «Замеры».');
+    else if(due<=today())add('todo',`Пора внести замеры — ${m.name}`,`Последний замер ${shortD(L[L.length-1].date)}, отчёт ${m.checkFreq==='month'?'раз в месяц':'раз в неделю'}.`);
+    if(an.state==='adjust')add('info',`${m.name}: поправка калорий ${sg(an.adj)}%`,an.text+' Применить можно в «Питание» › «Замеры».');
+    if(x.t&&x.t.k<kcalFloor(m))add('warn',`${m.name}: норма ниже ${kcalFloor(m)} ккал`,'Такая низкая калорийность может навредить. Пересмотрите цель или поправку в «Цель и норма».')}
+  const noR=people.filter(x=>x.avgSrc==='none').map(x=>x.m.name);
+  if(noR.length)add('todo','Заполните рацион',`Пока нет ни одного дня: ${noR.join(', ')}. Вкладка «Питание».`);
+  const priced=p=>R.per100(p)>0;
+  const protSrc=p=>num(p.k)>0&&num(p.p)>=8&&4*num(p.p)/num(p.k)>=0.3;
+  const carbSrc=p=>num(p.k)>0&&4*num(p.c)/num(p.k)>=0.5&&!['Овощи','Фрукты и ягоды'].includes(p.group);
+  const hp=pp.filter(p=>p.who!=='cats'&&priced(p));
+  const subs={};
+  for(const x of people){
+    if(!x.t||!x.avgRows.length)continue;const n=x.m.name,A=x.avg,r=A.k/x.t.k,per=x.avgSrc==='days'?` в среднем за ${x.avgN} дн.`:'';
+    if(r>1.1)add('save',`${n}: рацион выше нормы`,`+${fmt(A.k-x.t.k)} ккал в день${per} (${fmt(r*100)}% нормы). Уменьшите порции — кнопка «Подогнать под норму ккал» на вкладке «Рацион».`,x.month*(1-1/r));
+    else if(r<0.9)add('warn',`${n}: рацион ниже нормы`,`Не хватает ${fmt(x.t.k-A.k)} ккал в день${per}, поэтому бюджет на питание может быть занижен.`);
+    if(x.t.p&&A.p<x.t.p*0.9){
+      const need=x.t.p-A.p,best=hp.filter(protSrc).sort((a,b)=>R.per100(a)/num(a.p)-R.per100(b)/num(b.p))[0];
+      let t=`Не хватает ${fmt(need)} г белка в день.`;
+      if(best){const g=need/num(best.p)*100;t+=` Дешевле всего добрать: ${best.name}, около ${fmt(g)} г в день (+${rub(g/100*R.per100(best)*R.D)} в месяц).`}
+      add('warn',`${n}: мало белка`,t);
+    }
+    for(const row of x.avgRows){
+      const p=row.p;if(!p||!priced(p)||row.g<=0)continue;
+      let alt=null,altCost=Infinity,basis='';
+      const same=a=>a.id!==p.id&&(a.group||'')===(p.group||'');
+      if(protSrc(p)){for(const a of hp)if(same(a)&&protSrc(a)){const c=row.pr/num(a.p)*R.per100(a);if(c<altCost){altCost=c;alt=a;basis='белку'}}}
+      else if(carbSrc(p)){for(const a of hp)if(same(a)&&carbSrc(a)){const c=row.k/num(a.k)*R.per100(a);if(c<altCost){altCost=c;alt=a;basis='калориям'}}}
+      if(alt&&altCost<row.cost*0.75){const key=p.id+'>'+alt.id,sv=(row.cost-altCost)*R.D,o=subs[key]||(subs[key]={p,alt,basis,ratio:row.cost/altCost,save:0,who:[]});o.save+=sv;o.who.push(n)}
+    }
+  }
+  Object.values(subs).filter(o=>o.save>=100).sort((a,b)=>b.save-a.save).slice(0,4).forEach(o=>add('save',`${o.p.name} → ${o.alt.name}`,`${o.who.join(' и ')}: при той же норме по ${o.basis} «${o.alt.name}» дешевле в ${fmt(o.ratio,1)} раза. Можно заменить всю порцию или её часть.`,o.save));
+  for(const c of R.cats){
+    const fs=c.feeds.filter(f=>f.p&&num(f.p.k)>0&&R.per100(f.p)>0&&f.sh>0);if(fs.length<2)continue;
+    const pk=f=>R.per100(f.p)/num(f.p.k),s=[...fs].sort((a,b)=>pk(b)-pk(a)),hi=s[0],lo=s[s.length-1],ratio=pk(hi)/pk(lo);
+    if(ratio>=2)add('info',`${c.m.name}: «${hi.p.name}» в ${fmt(ratio,1)} раза дороже на калорию`,`Если сместить 10% калорий в пользу «${lo.p.name}», экономия около ${rub(c.kcal*0.1*(pk(hi)-pk(lo))*R.D)} в месяц. Пропорции сухого и влажного корма меняйте только по согласованию с ветеринаром.`);
+  }
+  const b=R.base;
+  if(b>0){
+    if(R.sec.supp/b>0.1)add('warn','БАДы — больше 10% расходов',`${rub(R.sec.supp)} в месяц (${fmt(R.sec.supp/b*100)}%). Сверьте список с последними анализами и назначениями врача и оставьте то, что действительно нужно.`);
+    const gyms=S.expenses.list.filter(e=>/зал|фитнес|абонемент/i.test(e.name||'')&&num(e.amount)>0&&(num(e.every)||1)<=1);
+    if(gyms.length)add('info','Абонемент в зал',`Сейчас ${gyms.length>1?'абонементы оплачиваются':'абонемент оплачивается'} помесячно. Сравните с годовым или парным абонементом: в пересчёте на месяц он часто дешевле.`);
+    if(num(S.settings.reservePct)<5)add('warn','Маленький резерв',`Резерв на непредвиденное — ${fmt(num(S.settings.reservePct))}%. Обычно закладывают 10–15%.`);
+    const inc=num(S.settings.income);
+    if(inc>0){
+      if(inc<R.net){const top=parts(R).filter(x=>!['reserve','save'].includes(x[0])).sort((a,b)=>b[2]-a[2]).slice(0,3).map(x=>`${x[1]} — ${rub(x[2])}`).join('; ');add('warn','Доход ниже необходимого',`Не хватает ${rub(R.net-inc)} в месяц. Крупнейшие статьи: ${top}.`)}
+      else add('ok','Доход покрывает план',`Остаётся ${rub(inc-R.net)} в месяц сверх расходов, резерва и накоплений.`);
+    }
+  }
+  const ord={todo:0,warn:1,save:2,info:3,ok:4};
+  return out.sort((a,b)=>(ord[a.lvl]-ord[b.lvl])||(b.save-a.save));
+}
+
+/* ---------- элементы ---------- */
+const dis=()=>readonly?' disabled':'';
+function inp(path,val,o={}){
+  return `<input${o.n?' inputmode="decimal" data-t="n"':''} class="${o.n?'n ':''}${o.miss?'miss ':''}${o.cls||''}" data-path="${esc(path)}" value="${esc(val??'')}" placeholder="${esc(o.ph||'')}"${o.aria?` aria-label="${esc(o.aria)}"`:''}${dis()}>`;
+}
+function sel(path,val,opts,o={}){
+  return `<select data-path="${esc(path)}"${o.n?' data-t="n"':''}${o.act?` data-act="${o.act}"`:''}${o.aria?` aria-label="${esc(o.aria)}"`:''}${dis()}>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+}
+function prodSel(path,val,list){
+  const groups=[...new Set(list.map(p=>p.group||'Прочее'))];
+  return `<select data-path="${esc(path)}" aria-label="Продукт"${dis()}><option value="">— выберите —</option>${groups.map(g=>`<optgroup label="${esc(g)}">${list.filter(p=>(p.group||'Прочее')===g).map(p=>`<option value="${esc(p.id)}"${p.id===val?' selected':''}>${esc(p.name||'Без названия')}</option>`).join('')}</optgroup>`).join('')}</select>`;
+}
+/* ---------- группы: мясо и рыба не смешиваются с остальным ---------- */
+const MEATFISH=['Мясо и птица','Рыба'];
+const KW=[
+ ['cats',/корм|лакомств| для кош| для кот/],
+ ['Рыба',/рыб|минтай|семг|лосос|форел|треск|хек |хека|судак|окун|сельд|селедк|скумбри|тунец|тунц|горбуш| кета | кеты |кижуч|нерк| карп|щук|камбал|пангасиус|тилапи|дорад|сибас|мойв|кильк|шпрот|сардин|анчоус|кревет|кальмар| миди|краб| икра| икры|морепродукт|осьминог|гребеш/],
+ ['Яйца',/ яйц|яичн/],
+ ['Мясо и птица',/олен|лосят|конин|утят|гусят|перепел|дичь|потрох|субпродукт|курин|куриц|цыпл|бройлер|индейк|индюш|говя|телят|свин|баран|ягнят|кролик| утка| утки|утин| гусь| гуся|гусин| мясо|мясн|фарш|бекон|ветчин|колбас|сосиск|сардельк|печень(?!е)|печенк|сердечк|желудк|окорок|грудинк|вырезк|стейк|буженин|карбонад|шашлык|тефтел|котлет/],
+ ['Молочное',/молок|молоч|кефир|ряженк|йогурт|творог|творож|сметан|сливк| сыр(?!ой|ая|ое|ые|ого|ую)/],
+ ['Крупы и хлеб',/круп|греч| рис|овся|овсян|геркулес|пшен|булгур|кускус|киноа|макарон|спагет|лапш|хлеб|батон|лаваш| мука| муки|перлов| манк/],
+ ['Бобовые',/фасол|чечевиц| нут | горох| маш | соя |соев|тофу| боб/],
+ ['Напитки',/ вода | воды |минерал|газиров|лимонад| сок | сока |соки |морс|компот| чай|кофе|какао|квас|напит|нектар|смузи|энергетик|тоник/],
+ ['Овощи',/овощ|картоф|капуст|морков|огур|помид|томат| лук |чеснок|свекл|кабач|баклажан|перец|перц|брокколи|цукини|тыкв|шпинат|салат|зелен|редис|сельдер|гриб|шампиньон/],
+ ['Фрукты и ягоды',/фрукт|ягод|яблок|банан|апельсин|мандарин|груш|персик|абрикос| слива | сливы |виноград|киви|ананас|манго|клубник|малин|черник|голубик|вишн|черешн|лимон|грейпфрут|хурм|гранат|курага|изюм|чернослив|финик/],
+ ['Орехи и масла',/орех|миндал|кешью|фисташ|фундук|арахис|семечк|масло|майонез/]];
+function guessGroup(name){const n=' '+String(name||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]+/g,' ')+' ';for(const [g,re] of KW)if(re.test(n))return g;return null}
+const BASE_P=PGROUPS.filter(g=>g!=='Прочее');
+const customG=()=>(S.products.groups||[]).filter(g=>g&&g.name&&!PGROUPS.includes(g.name)&&!CGROUPS.includes(g.name));
+const peopleGroups=()=>[...BASE_P,...customG().filter(g=>!g.pets).map(g=>g.name),'Прочее'];
+const petGroups=()=>[...CGROUPS,...customG().filter(g=>g.pets).map(g=>g.name)];
+const allGroups=()=>[...peopleGroups(),...petGroups()];
+const isPetGroup=g=>petGroups().includes(g);
+const isCustom=g=>customG().some(x=>x.name===g);
+const whoOf=g=>isPetGroup(g)?'cats':'people';
+const MACRO_RULES={
+  'Мясо и птица':[p=>num(p.p)>=7&&num(p.c)<=8,'белка меньше 7 г или углеводов больше 8 г'],
+  'Рыба':[p=>num(p.p)>=7&&num(p.c)<=8,'белка меньше 7 г или углеводов больше 8 г'],
+  'Крупы и хлеб':[p=>num(p.c)>=30,'углеводов меньше 30 г'],
+  'Бобовые':[p=>num(p.p)>=5&&num(p.c)>=8,'мало белка или углеводов для бобовых'],
+  'Овощи':[p=>num(p.k)<=150&&num(p.f)<=5,'слишком калорийно или жирно для овощей'],
+  'Фрукты и ягоды':[p=>num(p.p)<=5&&num(p.f)<=5,'слишком много белка или жира для фруктов'],
+  'Орехи и масла':[p=>num(p.f)>=30,'жиров меньше 30 г'],
+  'Напитки':[p=>num(p.k)<=120,'слишком калорийно для напитка'],
+  'Молочное':[p=>num(p.c)<=60,'слишком много углеводов для молочного']};
+function macroFits(g,p){if(g==='Яйца')return !String(p.name||'').trim();const r=MACRO_RULES[g];if(!r||!num(p.k))return true;return r[0](p)}
+function meatMacrosOk(p){return macroFits('Мясо и птица',p)}
+function petDomain(p){const g=guessGroup(p.name);if(g==='cats')return true;if(g)return false;return p.who==='cats'||isPetGroup(p.group)}
+function allowedGroups(p){
+  const g=guessGroup(p.name),custP=customG().filter(x=>!x.pets).map(x=>x.name);
+  if(petDomain(p))return petGroups();
+  if(g)return [g,...custP,'Прочее'];
+  return peopleGroups().filter(x=>x==='Прочее'||isCustom(x)||macroFits(x,p));
+}
+const groupOk=p=>allowedGroups(p).includes(p.group);
+function groupFix(p){const g=guessGroup(p.name);if(petDomain(p))return isPetGroup(p.group)?p.group:CGROUPS[0];if(g)return g;return 'Прочее'}
+function whyBad(p){const g=guessGroup(p.name),gr=p.group;
+  if(petDomain(p)&&!isPetGroup(gr))return 'это продукт для питомцев';
+  if(!petDomain(p)&&isPetGroup(gr))return 'это продукт для людей';
+  if(g)return `по названию это «${g}»`;
+  if(gr==='Яйца')return 'в «Яйца» попадают только продукты со словом «яйца» в названии';
+  const r=MACRO_RULES[gr];return r?`по КБЖУ не похоже на «${gr}»: ${r[1]}`:'не подходит по названию или КБЖУ'}
+const grpSel=(path,val,p)=>{const ok=p?allowedGroups(p):allGroups(),o=gs=>gs.map(g=>`<option${g===val?' selected':''}${ok.includes(g)||g===val?'':' disabled'}>${esc(g)}</option>`).join('');return `<select data-path="${esc(path)}" data-act="grp" aria-label="Группа"${dis()}><optgroup label="Для людей">${o(peopleGroups())}</optgroup><optgroup label="Для питомцев">${o(petGroups())}</optgroup></select>`};
+const delBtn=(act,i,j)=>readonly?'':`<button class="x" data-act="${act}" data-i="${i}"${j!=null?` data-j="${j}"`:''} data-arm="Удалить?" aria-label="Удалить">×</button>`;
+function meters(x,T){
+  T=T||x.tot;if(!x.t)return '<p class="hint">Нет нормы — внесите её в «Питание» › «Цель и норма».</p>';
+  return [['k','Ккал'],['p','Б'],['f','Ж'],['c','У']].map(([k,l])=>{const a=T[k],t=x.t[k],r=t?a/t:0,cls=r<0.9?'lo':r>1.1?'hi':'';return `<div class="mt"><span>${l}</span><div class="bar"><i class="${cls}" style="width:${Math.min(100,r*100).toFixed(1)}%"></i></div><b>${fmt(a)} / ${fmt(t)}</b></div>`}).join('');
+}
+const macroLine=t=>`<span><b>${fmt(t.k)}</b> ккал</span><span>Б <b>${fmt(t.p)}</b></span><span>Ж <b>${fmt(t.f)}</b></span><span>У <b>${fmt(t.c)}</b></span>`;
+
+/* ---------- вкладки ---------- */
+function vObzor(R){
+  const ps=parts(R),tot=ps.reduce((a,x)=>a+x[2],0),rs=recs(R),inc=num(S.settings.income);
+  const TAG={todo:'Заполнить',warn:'Внимание',save:'Экономия',info:'Совет',ok:'Хорошо'};
+  const cmp=inc>0&&R.net>0?(inc>=R.net?`<p class="good">Хватает: остаётся ${rub(inc-R.net)} в месяц</p>`:`<p class="bad">Не хватает ${rub(R.net-inc)} в месяц</p>`):'';
+  const who=R.people.map(x=>`<article class="card"><div class="head"><h3>${esc(x.m.name)}</h3><span class="pill">${goalName(x.m.goal)}</span></div>${meters(x,x.avg)}<p class="mo">Питание: <b>${rub(x.month)}</b> в месяц</p><p class="hint" style="margin:4px 0 0">${x.avgSrc==='days'?`Средний день по записям за 30 дней (${x.avgN} дн.)`:x.avgSrc==='template'?'По прежнему рациону — дневник ещё не заполнен':'Рацион ещё не заполнен'}</p>${(()=>{const L=checks(x.m).filter(e=>num(e.weight)>0);if(!L.length)return '';const l=L[L.length-1],pv=L[L.length-2];return `<p class="hint" style="margin:4px 0 0">Вес ${fmt(num(l.weight),1)} кг на ${esc(shortD(l.date))}${pv?` (${num(l.weight)-num(pv.weight)>0?'+':''}${fmt(num(l.weight)-num(pv.weight),1)} кг)`:''}</p>`})()}</article>`).join('')
+   +R.cats.map(c=>`<article class="card"><div class="head"><h3>${esc(c.m.name)}</h3><span class="pill">${c.kcal?fmt(c.kcal)+' ккал/день':'нет веса'}</span></div>${c.feeds.filter(f=>f.p).map(f=>`<div class="fl"><span>${esc(f.p.name)}</span><b>${f.g?fmt(f.g)+' г/день':'—'}</b></div>`).join('')||'<p class="hint">Корм не выбран</p>'}<p class="mo">Корм: <b>${rub(c.month)}</b> в месяц</p></article>`).join('');
+  return `<section class="hero">
+    <div class="kf"><p class="lbl">Необходимый доход на руки</p><p class="big">${rub(R.net)}<span>в месяц</span></p><p>До вычета НДФЛ ${fmt(num(S.settings.taxPct))}%: <b>${rub(R.gross)}</b></p></div>
+    <div class="side">
+      <div class="kv"><span>Расходы</span><b>${rub(R.base)}</b></div>
+      <div class="kv"><span>Резерв ${fmt(num(S.settings.reservePct))}%</span><b>${rub(R.reserve)}</b></div>
+      <div class="kv"><span>Накопления ${fmt(num(S.settings.savingsPct))}%</span><b>${rub(R.save)}</b></div>
+      <label class="inc">Ваш доход на руки сейчас, ₽ в месяц${inp('settings.income',num(S.settings.income)||'',{n:true,ph:'не указан'})}${cmp}</label>
+    </div></section>
+  <section><h2>Структура месяца</h2>
+    ${tot>0?`<div class="stackbar" role="img" aria-label="Структура расходов">${ps.map(p=>`<i style="width:${(p[2]/tot*100).toFixed(2)}%;background:${COLORS[p[0]]}"></i>`).join('')}</div>
+    <table class="legend"><tbody>${ps.map(p=>`<tr><td><span class="sw" style="background:${COLORS[p[0]]}"></span>${esc(p[1])}</td><td class="r">${rub(p[2])}</td><td class="r">${fmt(p[2]/tot*100,1)}%</td></tr>`).join('')}</tbody></table>`
+    :'<p class="hint">Пока нечего показывать: укажите цены продуктов, рацион и платежи.</p>'}</section>
+  <section><h2>Рекомендации</h2>${rs.length?`<ul class="recs">${rs.map(r=>`<li><span class="tag ${r.lvl}">${TAG[r.lvl]}</span><div><b>${esc(r.title)}</b><p>${esc(r.text)}</p></div>${r.save>=1?`<span class="sv">до −${rub(r.save)}/мес</span>`:''}</li>`).join('')}</ul>`:'<p class="hint">Замечаний нет: план выглядит сбалансированным.</p>'}</section>
+  <section><h2>Кто сколько ест</h2><div class="cards">${who||'<p class="hint">Добавьте членов семьи: «Настройки» › «Семья и питомцы».</p>'}</div></section>`;
+}
+function goalCard(m,i){
+  const t=target(m),b=m.base||{},p=`members.list.${i}`,goal=m.goal||'keep',ok=num(m.age)&&num(m.height)&&num(m.weight),adj=num(m.adj);
+  return `<article class="card goalc">
+  <p class="lab" style="margin-top:0">Цель</p>
+  <div class="seg" role="group" aria-label="Цель">${GOALS.map(([g,l])=>`<button data-act="goal" data-i="${i}" data-g="${g}" aria-pressed="${goal===g}"${dis()}>${l}</button>`).join('')}</div>
+  <p class="lab">Базовая норма в день (удержание веса)</p>
+  <div class="g4">${[['k','Ккал'],['p','Белки, г'],['f','Жиры, г'],['c','Углеводы, г']].map(([k,l])=>`<label>${l}${inp(`${p}.base.${k}`,num(b[k])||'',{n:true,miss:k==='k'&&!num(b.k),ph:'—'})}</label>`).join('')}</div>
+  <div class="g4" style="margin-top:12px"><label>Целевой вес, кг${inp(p+'.tw',num(m.tw)||'',{n:true,ph:'не задан'})}</label><label>Личная поправка калорий, %${inp(p+'.adj',adj||'',{n:true,ph:'0'})}</label><label>Отчёт с замерами${sel(p+'.checkFreq',m.checkFreq==='month'?'month':'week',[['week','Раз в неделю'],['month','Раз в месяц']])}</label></div>
+  <p class="hint" style="margin:6px 0 0">Поправку обычно меняют по итогам замеров (кнопка в «Замерах»). Она добавляется к коэффициенту цели; углеводы закрывают остаток калорий.${adj&&!readonly?` <button class="mini" data-act="resetAdj" data-i="${i}">Сбросить поправку</button>`:''}</p>
+  <p class="lab">Итоговая норма — <b>${goalName(goal).toLowerCase()}</b>${adj?`, поправка ${sg(adj)}%`:''}</p>
+  ${t?`<div class="tgt">${macroLine(t)}</div>${t.k<kcalFloor(m)?`<p class="err">Ниже ${kcalFloor(m)} ккал в день — слишком мало. Уменьшите дефицит или обсудите план с врачом.</p>`:''}`:'<p class="hint">Внесите базовую норму — здесь появится итог с учётом цели.</p>'}
+  <details data-k="mif-${esc(m.id)}"${openD.has('mif-'+m.id)?' open':''}><summary>Помочь рассчитать базовую норму</summary>
+    <div class="g4"><label>Пол${sel(p+'.sex',m.sex||'f',[['f','Ж'],['m','М']])}</label><label>Возраст${inp(p+'.age',num(m.age)||'',{n:true,ph:'лет'})}</label><label>Рост, см${inp(p+'.height',num(m.height)||'',{n:true})}</label><label>Вес, кг${inp(p+'.weight',num(m.weight)||'',{n:true})}</label></div>
+    <label class="full">Активность${sel(p+'.act',String(num(m.act)||1.375),ACT.map(([v,l])=>[String(v),l]),{n:true})}</label>
+    <button data-act="mifflin" data-i="${i}"${ok&&!readonly?'':' disabled'}>Заполнить базовую норму</button>
+    <p class="hint">Формула Миффлина — Сан Жеора × активность; белок 1,6 г и жиры 0,9 г на кг веса, углеводы — остаток калорий. Вес подставляется из последнего замера. Это ориентир, не медицинская рекомендация.</p>
+  </details></article>`;
+}
+function humanCard(m,i){
+  const t=target(m);
+  return `<article class="card"><div class="head">${inp(`members.list.${i}.name`,m.name,{cls:'nm',aria:'Имя'})}${delBtn('delMember',i)}</div>
+  <p class="hint" style="margin:0 0 10px">${goalName(m.goal)}${t?` · ${fmt(t.k)} ккал в день`:' · норма не задана'}</p>
+  <button data-act="goPit" data-id="${esc(m.id)}">Цель, норма и замеры →</button></article>`;
+}
+function catCard(m,i,R){
+  const c=R.cats.find(x=>x.m===m),p=`members.list.${i}`,cp=S.products.list.filter(x=>x.who==='cats');
+  return `<article class="card"><div class="head">${inp(p+'.name',m.name,{cls:'nm',aria:'Кличка'})}${delBtn('delMember',i)}</div>
+  <div class="g3p"><label>Вес, кг${inp(p+'.weight',num(m.weight)||'',{n:true,miss:!num(m.weight),ph:'—'})}</label><label>Вид${sel(p+'.species',m.species==='dog'?'dog':'cat',[['cat','Кошка / кот'],['dog','Собака']])}</label><label>Состояние${sel(p+'.factor',String(num(m.factor)||(m.species==='dog'?1.6:1.2)),petF(m).map(([v,l])=>[String(v),l]),{n:true})}</label></div>
+  <p class="lab">Нужно в день: <b>${c.kcal?fmt(c.kcal)+' ккал':'—'}</b></p>
+  <table class="feeds"><thead><tr><th>Корм</th><th class="r">Доля, %</th><th class="r">г/день</th><th></th></tr></thead><tbody>
+  ${(m.feeds||[]).map((f,j)=>{const x=c.feeds[j];return `<tr><td class="nl">${sel(`${p}.feeds.${j}.pid`,f.pid||'',[['','— выберите —'],...cp.map(q=>[q.id,q.name||'Без названия'])],{aria:'Корм'})}</td><td class="r">${inp(`${p}.feeds.${j}.share`,num(f.share),{n:true,aria:'Доля'})}</td><td class="r">${x&&x.g?fmt(x.g):'—'}</td><td class="nl">${delBtn('delFeed',i,j)}</td></tr>`}).join('')}
+  </tbody></table>
+  ${readonly?'':`<div class="row" style="margin-top:8px"><button data-act="addFeed" data-i="${i}">+ Корм</button></div>`}
+  <p class="mo">В месяц: <b>${rub(c.month)}</b></p>
+  <p class="hint">Калорийность: 70 × вес<sup>0,75</sup> × коэффициент состояния. Режим кормления лучше сверить с ветеринаром.</p></article>`;
+}
+function vSemya(R){
+  return `<section><h2>Семья и питомцы</h2><p class="hint">Состав семьи и питомцы. Цель, норму КБЖУ и замеры каждого человека ведите во вкладке «Питание»; здесь — имена, вес и корм питомцев.</p>
+  <div class="cards">${S.members.list.map((m,i)=>m.kind==='cat'?catCard(m,i,R):humanCard(m,i)).join('')}</div>
+  ${readonly?'':'<div class="row" style="margin-top:16px"><button data-act="addHuman">+ Человек</button><button data-act="addCat">+ Питомец</button></div>'}</section>`;
+}
+const normq=t=>String(t||'').toLowerCase().replace(/ё/g,'е').trim();
+function prodRow(p,i,R){
+  const per=R.per100(p),ok=groupOk(p),open=editP===p.id,b=`products.list.${i}`;
+  const macro=`${isPcs(p)?'на 100 г: ':''}${fmt(num(p.k))} ккал · Б ${fmt(num(p.p),1)} · Ж ${fmt(num(p.f),1)} · У ${fmt(num(p.c),1)}`;
+  const ed=!open?'':`<div class="ped">
+    <div class="g2e"><label>Название${inp(b+'.name',p.name,{ph:'Название'})}</label><label>Группа${grpSel(b+'.group',p.group,p)}</label></div>
+    ${ok?'':`<p class="gw">Не та группа: ${esc(whyBad(p))}.${readonly?'':` <button class="mini" data-act="fixGrp" data-i="${i}">В «${esc(groupFix(p))}»</button>`}</p>`}
+    <div class="g4">${[['k','Ккал / 100 г'],['p','Белки, г'],['f','Жиры, г'],['c','Углеводы, г']].map(([k,l])=>`<label>${l}${inp(`${b}.${k}`,num(p[k]),{n:true})}</label>`).join('')}</div>
+    ${isPcs(p)?`<div class="g4"><label>Категория${sel(b+'.cat',p.cat||'С1',EGG_CATS.map(x=>[x[0],x[1]]),{aria:'Категория яиц'})}</label><label>Штук в упаковке${inp(b+'.count',num(p.count)||10,{n:true})}</label><label>Цена упаковки, ₽${inp(b+'.price',num(p.price)||'',{n:true,miss:!num(p.price),ph:'—'})}</label><label>Вес по этикетке, г${inp(b+'.packW',num(p.packW)||'',{n:true,ph:'необязательно'})}</label></div>
+    ${readonly?'':`<div class="row eggn"><span class="hint" style="margin:0">Быстро:</span>${[10,15,20,30].map(c=>`<button class="mini" data-act="eggN" data-i="${i}" data-c="${c}" aria-pressed="${(num(p.count)||10)===c}">${c} шт</button>`).join('')}</div>`}
+    <div class="g4"><div class="drv"><span>Цена 1 яйца</span><b>${num(p.price)?fmt(num(p.price)/(num(p.count)||10),1)+' ₽':'—'}</b></div><div class="drv"><span>1 яйцо ≈ / съедобно</span><b>${fmt(eggMass(p))} г / ${fmt(pcsG(p))} г</b></div><div class="drv"><span>₽ за 100 ккал</span><b>${per&&num(p.k)?fmt(per/num(p.k)*100,1):'—'}</b></div><div class="drv"><span>₽ за 10 г белка</span><b>${per&&num(p.p)?fmt(per/num(p.p)*10,1):'—'}</b></div></div>
+    <p class="hint" style="margin:0">КБЖУ — на 100 г съедобной части. Скорлупа ≈ 12% веса, поэтому в расчёт идёт 88% от веса яйца. Если указан вес по этикетке, вес одного яйца берётся из него.</p>`
+    :`<div class="g4"><label>Цена упаковки, ₽${inp(b+'.price',num(p.price)||'',{n:true,miss:!num(p.price),ph:'—'})}</label><label>Вес упаковки, г${inp(b+'.pack',num(p.pack)||'',{n:true,miss:!num(p.pack),ph:'—'})}</label><div class="drv"><span>₽ за 100 ккал</span><b>${per&&num(p.k)?fmt(per/num(p.k)*100,1):'—'}</b></div><div class="drv"><span>₽ за 10 г белка</span><b>${per&&num(p.p)?fmt(per/num(p.p)*10,1):'—'}</b></div></div>`}
+    ${p.code?`<p class="hint" style="margin:0">Штрихкод: ${esc(p.code)}</p>`:''}
+    <div class="row"><button class="pri" data-act="editP" data-id="${esc(p.id)}">Готово</button>${readonly?'':`<button class="danger" data-act="delProduct" data-i="${i}" data-arm="Удалить навсегда?">Удалить продукт</button>`}</div></div>`;
+  return `<div class="prow${open?' open':''}" data-name="${esc(normq(p.name))}"><button class="psum" data-act="editP" data-id="${esc(p.id)}" aria-expanded="${open}">
+    <span class="pn">${p.name?esc(p.name):'<i>Без названия</i>'}${ok?'':' <span class="badge">не та группа</span>'}</span>
+    <span class="pm">${macro}</span>
+    <span class="pp">${per?(isPcs(p)?`${esc(p.cat||'С1')} · ${num(p.count)||10} шт · ${fmt(num(p.price)/(num(p.count)||10),1)} ₽/шт`:`${fmt(per,1)} ₽/100 г`):'<span class="badge">нет цены</span>'}</span></button>${ed}</div>`;
+}
+function eggExtras(eggs,R){
+  const have=new Set(eggs.map(p=>p.cat||'С1')),miss=EGG_CATS.map(x=>x[0]).filter(c=>!have.has(c));
+  const pr=eggs.filter(p=>R.per100(p)>0).map(p=>({p,v:R.per100(p)})).sort((a,b)=>a.v-b.v);
+  const cmp=pr.length>1?`<p class="eggcmp">Цена 100 г съедобной части: ${pr.map((x,i)=>`${i===0?'<b>':''}${esc(x.p.cat||'С1')} — ${fmt(x.v,1)} ₽${i===0?' (выгоднее всего)</b>':''}`).join(' · ')}</p>`:'';
+  return cmp+(miss.length&&!readonly?`<div class="gadd"><button class="pri" data-act="addEggCats">+ Добавить категории: ${miss.join(', ')}</button></div>`:'');
+}
+function vProdukty(R){
+  const L=S.products.list,ALL=allGroups(),by={};
+  L.forEach((p,i)=>{const g=ALL.includes(p.group)?p.group:'Прочее';(by[g]=by[g]||[]).push([p,i])});
+  const groups=ALL.filter(g=>pf==='all'||(pf==='cats')===isPetGroup(g));
+  for(const g of groups)if(!seenG.has(g)){seenG.add(g);if(!(by[g]&&by[g].length))closedG.add(g)}
+  const secs=groups.map((g,gi)=>{const ci=p=>{const i=EGG_CATS.findIndex(x=>x[0]===(p.cat||'С1'));return i<0?9:i};const items=(by[g]||[]).sort((a,b)=>(g==='Яйца'?ci(a[0])-ci(b[0]):0)||(a[0].name||'я').localeCompare(b[0].name||'я','ru'));const miss=items.filter(([p])=>!(num(p.price)>0&&packG(p)>0)).length;
+    const head=gi===0||(isPetGroup(g)&&!isPetGroup(groups[gi-1]))?`<p class="ghead">${isPetGroup(g)?'Для питомцев':'Для людей'}</p>`:'';
+    return `${head}<details class="pgroup" data-k="g-${esc(g)}"${closedG.has(g)?'':' open'}><summary><span class="gname">${esc(g)}</span>${isCustom(g)?'<span class="gown">своя</span>':''}<span class="gcount">${items.length}</span>${miss?`<span class="gmiss">без цены: ${miss}</span>`:''}</summary>${items.map(([p,i])=>prodRow(p,i,R)).join('')}${g==='Яйца'?eggExtras(items.map(x=>x[0]),R):''}${readonly?'':`<div class="gadd"><button data-act="addProduct" data-g="${esc(g)}" aria-label="Добавить продукт в группу ${esc(g)}">+ продукт</button>${isCustom(g)?`<button class="danger" data-act="delGroup" data-g="${esc(g)}" data-arm="${items.length?'Удалить? Продукты уйдут в другую группу':'Удалить группу?'}">Удалить группу</button>`:''}</div>`}</details>`}).join('');
+  return `<section><h2>Справочник продуктов</h2><p class="hint">Продукты разложены по группам. Нажмите на продукт, чтобы изменить КБЖУ, цену и вес упаковки. КБЖУ — на 100 г, как на упаковке; цена — за упаковку. Стартовые КБЖУ — средние табличные значения.</p>
+  <div class="row toolbar"><div class="seg" role="group" aria-label="Фильтр">${[['all','Все'],['people','Для людей'],['cats','Для питомцев']].map(([v,l])=>`<button data-act="pf" data-v="${v}" aria-pressed="${pf===v}">${l}</button>`).join('')}</div>
+  <input type="search" id="q" placeholder="Поиск по названию" value="${esc(q)}" aria-label="Поиск продукта">
+  ${readonly?'':`${sampleFn?'<button class="pri" data-act="scanOpen">Добавить по фото упаковки</button>':''}<button data-act="grpOpen">+ Группа</button>`}</div>
+  ${grpForm.open&&!readonly?`<article class="card scan gform"><div class="head"><h3>Новая группа</h3><button class="x" data-act="grpClose" aria-label="Закрыть">×</button></div>
+    <div class="row" style="align-items:end"><label class="fld">Название группы<input id="gfName" maxlength="40" placeholder="Например, Сладости" value="${esc(grpForm.name)}"></label>
+    <div class="seg" role="group" aria-label="Для кого">${[['0','Для людей'],['1','Для питомцев']].map(([v,l])=>`<button data-act="grpPets" data-v="${v}" aria-pressed="${grpForm.pets===(v==='1')}">${l}</button>`).join('')}</div>
+    <button class="pri" data-act="grpCreate">Создать</button></div>${grpForm.err?`<p class="err">${esc(grpForm.err)}</p>`:''}
+    <p class="hint" style="margin:8px 0 0">В свою группу можно добавить любой продукт своего типа: для людей или для питомцев. Проверка по КБЖУ к своим группам не применяется.</p></article>`:''}
+  ${scan.ok?`<p class="note">${esc(scan.ok)}</p>`:''}${flash?`<p class="note">${esc(flash)}</p>`:''}
+  ${(()=>{const bad=L.filter(p=>!groupOk(p));return bad.length&&!readonly?`<p class="note warnbox">В неподходящей группе: ${esc(bad.map(p=>p.name||'без названия').join(', '))}. <button class="mini" data-act="fixAllGrp">Исправить все (${bad.length})</button></p>`:''})()}${scan.open&&!readonly?scanPanel():''}
+  <div class="plist">${secs||'<p class="hint">Справочник пуст — добавьте первый продукт.</p>'}</div>
+  <p class="hint nores" hidden>Ничего не найдено. Можно добавить продукт кнопкой «+ продукт» или по фото.</p></section>`;
+}
+function scanPanel(){
+  const r=scan.result,n=scan.files.length,sp=(f,v,o={})=>`<input data-sp="${f}"${o.n?' inputmode="decimal" class="n"':''} value="${esc(v??'')}" placeholder="${esc(o.ph||'')}">`;
+  const opts=[['','— новый продукт —'],...S.products.list.map(p=>[p.id,(p.name||'Без названия')+(p.code?' · '+p.code:'')])];
+  let body='';
+  if(scan.busy)body=`<div class="busy"><i></i>Читаю упаковку… обычно 10–40 секунд</div><button data-act="scanStop">Остановить</button>`;
+  else if(r)body=`${r.note?`<p class="hint">Примечание: ${esc(r.note)}</p>`:''}${r.low?'<p class="err">Часть данных прочитана неуверенно — проверьте цифры.</p>':''}
+    <label class="full">Название${sp('name',r.name)}</label>
+    <div class="g3x"><label>Группа<select data-sp="group">${[['Для людей',peopleGroups()],['Для питомцев',petGroups()]].map(([l,gs])=>`<optgroup label="${l}">${gs.map(g=>`<option${g===r.group?' selected':''}${allowedGroups(r).includes(g)||g===r.group?'':' disabled'}>${esc(g)}</option>`).join('')}</optgroup>`).join('')}</select></label><label>Штрихкод${sp('code',r.code,{ph:'не найден'})}</label><label>Связать с продуктом<select data-sp="target">${opts.map(([v,l])=>`<option value="${esc(v)}"${v===r.target?' selected':''}>${esc(l)}</option>`).join('')}</select></label></div>
+    <div class="g4">${[['k','Ккал / 100 г'],['p','Белки'],['f','Жиры'],['c','Углеводы']].map(([f,l])=>`<label>${l}${sp(f,r[f]||'',{n:true,ph:'—'})}</label>`).join('')}</div>
+    <div class="g4"><label>Цена, ₽${sp('price',r.price||'',{n:true,ph:'нет на фото'})}</label>${r.group==='Яйца'?`<label>Штук в упаковке${sp('count',r.count||'',{n:true,ph:'10'})}</label><label>Категория<select data-sp="cat">${EGG_CATS.map(x=>`<option value="${x[0]}"${(r.cat||'С1')===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select></label>`:`<label>Упаковка, г${sp('pack',r.pack||'',{n:true,ph:'—'})}</label>`}</div>
+    ${r.target?'<p class="hint">Найдено в справочнике: пустые поля заполнены оттуда, заполненные — обновят продукт.</p>':''}
+    <div class="row" style="margin-top:14px"><button class="pri" data-act="scanSave"${r.name?'':' disabled'}>${r.target?'Обновить продукт':'Добавить в справочник'}</button><button data-act="scanReset">Другие фото</button></div>`;
+  else body=`<div class="row">${n>=maxImg?`<button class="pri" disabled>Сфотографировать</button><button disabled>Выбрать из галереи</button>`:`<label for="scanCam" class="btn pri" role="button" tabindex="0" data-for="scanCam">Сфотографировать</label><label for="scanPick" class="btn" role="button" tabindex="0" data-for="scanPick">Выбрать из галереи</label>`}${n?'<button data-act="scanClear">Очистить</button>':''}</div>
+    ${scan.prep?'<div class="busy"><i></i>Готовлю фото…</div>':''}${n?`<div class="thumbs">${scan.urls.map((u,i)=>`<img src="${esc(u)}" alt="Фото ${i+1}">`).join('')}</div>`:''}
+    <div class="row" style="margin-top:12px"><button class="pri" data-act="scanRun"${n?'':' disabled'}>Распознать${n?` (${n} фото)`:''}</button></div>`;
+  return `<article class="card scan"><div class="head"><h3>Добавить по фото упаковки</h3><button class="x" data-act="scanClose" aria-label="Закрыть">×</button></div>
+  <p class="hint" style="margin-bottom:10px">Сфотографируйте таблицу пищевой ценности и массу нетто; можно добавить лицевую сторону, штрихкод и ценник или чек — до ${maxImg} фото. Claude прочитает КБЖУ, вес, цену и штрихкод, вы проверите и сохраните. Если штрихкод уже есть в справочнике — продукт обновится, например новая цена. Распознавание расходует лимит вашего аккаунта Claude.</p>
+  ${scan.err?`<p class="err">${esc(scan.err)}</p>`:''}${body}</article>`;
+}
+const scanPrompt=()=>`На фото — упаковка продукта питания или корма для кошек: таблица пищевой ценности, масса нетто, лицевая сторона, штрихкод, ценник или чек (что-то из этого).
+Извлеки данные и ответь ТОЛЬКО одним JSON-объектом такого вида:
+{"name":"Творог Простоквашино 5%","group":"Молочное","k":121,"p":17.2,"f":5,"c":1.8,"pack":350,"price":129.9,"barcode":"4600000000000","confidence":"high","note":""}
+Поля:
+- name — короткое название по-русски: продукт, бренд, жирность или вкус, если есть.
+- group — строго одно из: ${allGroups().join(', ')}. Корм для кошек — «Сухой корм», «Влажный корм» или «Лакомства».
+- k, p, f, c — калории, белки, жиры, углеводы на 100 г. Если указано на 100 мл — бери эти значения. Если только на порцию — пересчитай на 100 г. Если калорийность корма дана в ккал/кг — раздели на 10. Если указаны только кДж — раздели на 4,184.
+- pack — масса нетто упаковки в граммах (кг × 1000; литры и мл считай граммами 1:1). Для яиц — масса упаковки по этикетке или null.
+- count — для яиц: количество штук в упаковке; иначе null.
+- egg_cat — для куриных яиц: категория по маркировке, одно из СВ, С0, С1, С2, С3 (буква С кириллицей); иначе null.
+- price — цена упаковки в рублях, только если видна на ценнике или в чеке; иначе null.
+- barcode — цифры штрихкода EAN-13/EAN-8 под штрихами, если читаются полностью; иначе null.
+- confidence — "low", если какие-то цифры плохо видны или пришлось угадывать; иначе "high".
+- note — по-русски, одной короткой фразой, чего не удалось прочитать; иначе пустая строка.
+Чего не видно — null. Ничего не выдумывай: цифры только с фото.`;
+function cleanScan(r){
+  if(!r||typeof r!=='object'||Array.isArray(r))return null;
+  const nn=v=>{const x=num(v);return x>0?Math.round(x*10)/10:0};
+  const g=allGroups().includes(r.group)?r.group:'Прочее';
+  const out={count:Math.round(nn(r.count)),cat:EGG_CATS.some(x=>x[0]===String(r.egg_cat||'').replace(/C/g,'С'))?String(r.egg_cat).replace(/C/g,'С'):'',name:String(r.name||'').trim().slice(0,120),group:g,k:nn(r.k),p:nn(r.p),f:nn(r.f),c:nn(r.c),pack:nn(r.pack),price:nn(r.price),code:String(r.barcode||'').replace(/\D/g,'').slice(0,14),low:r.confidence==='low',note:String(r.note||'').slice(0,200),target:''};
+  out.who=whoOf(out.group);if(!groupOk(out))out.group=groupFix(out);out.who=whoOf(out.group);
+  const m=out.code&&S.products.list.find(p=>p.code===out.code);
+  if(m){out.target=m.id;out.name=m.name||out.name;fillFrom(out,m)}
+  return out;
+}
+function fillFrom(r,m){if(!r.name)r.name=m.name||'';for(const f of ['k','p','f','c','pack','price'])if(!num(r[f]))r[f]=num(m[f]);if(r.group==='Прочее'&&m.group)r.group=m.group}
+function scanReset(full){for(const u of scan.urls)URL.revokeObjectURL(u);scan.files=[];scan.urls=[];scan.result=null;scan.err='';if(full)scan.open=false}
+async function scanRun(){
+  if(!sampleFn||!scan.files.length||scan.busy)return;
+  const ctl=scan.ctl=new AbortController();scan.busy=true;scan.err='';scan.result=null;scan.ok='';localRender();
+  try{const r=cleanScan(await sampleFn.json(scanPrompt(),{images:scan.files.slice(0,maxImg),signal:ctl.signal}));if(r)scan.result=r;else scan.err='Не получилось прочитать упаковку — сфотографируйте таблицу пищевой ценности крупнее и ровнее.'}
+  catch(e){const c=e&&e.code;
+    if(c==='cancelled'){}
+    else if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'].includes(c)){scan.err='Распознавание по фото недоступно: доступ к Claude для этой страницы не разрешён.';}
+    else if(c==='rate_limited')scan.err='Слишком много запросов или исчерпан лимит Claude — попробуйте позже.';
+    else if(c==='image_rejected')scan.err='Не удалось открыть фото — попробуйте другое (JPEG или PNG).';
+    else if(c==='session_expired')scan.err='Нужно заново войти в аккаунт Claude.';
+    else if(['invalid_json','empty_completion','refused'].includes(c))scan.err='Не получилось прочитать упаковку — сфотографируйте таблицу пищевой ценности крупнее и ровнее.';
+    else scan.err='Связь прервалась — попробуйте ещё раз.';}
+  if(scan.ctl===ctl){scan.busy=false;scan.ctl=null}
+  localRender();
+}
+function toJpeg(file){
+  return new Promise((res,rej)=>{const u=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{try{const k=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',0.85)}catch(e){URL.revokeObjectURL(u);rej(e)}};
+    img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'))};img.src=u});
+}
+async function addFiles(list){
+  if(!list.length)return;
+  scan.err='';scan.prep=true;localRender();let bad=0;
+  for(const f of list){if(scan.files.length>=maxImg)break;
+    if(/^(video|audio|text)\//.test(f.type||'')){bad++;continue}
+    try{const j=await toJpeg(f);scan.files.push(j);scan.urls.push(URL.createObjectURL(j))}catch(e){bad++}}
+  scan.prep=false;
+  scan.err=bad?(scan.files.length?'Часть фото не открылась — попробуйте снять ещё раз.':'Не удалось открыть фото. Попробуйте другое фото или формат JPEG.'):'';
+  localRender();
+}
+document.getElementById('impFile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;try{const j=JSON.parse(await f.text()),d=j&&j.data;if(!d||!d.products||!d.members)throw 0;for(const n of DOCS)S[n]=norm(n,d[n]);S.days={};if(d.days)for(const ds in d.days)if(isDate(ds))S.days[ds]=normDay(d.days[ds],ds);S.settings.onboarded=true;commit('settings');flash='Данные восстановлены из резервной копии.'}catch(err){flash='Не удалось прочитать файл — нужна резервная копия из этого приложения (.json).'}localRender()});
+for(const id of ['scanCam','scanPick'])document.getElementById(id).addEventListener('change',e=>{const fs=[...(e.target.files||[])];e.target.value='';addFiles(fs)});
+view.addEventListener('keydown',e=>{const l=e.target.closest&&e.target.closest('label[data-for]');if(l&&(e.key==='Enter'||e.key===' ')){e.preventDefault();document.getElementById(l.dataset.for).click()}});
+function combo(path,pid){const p=S.products.list.find(x=>x.id===pid);return `<div class="cb"><input class="cbi" data-combo="${esc(path)}" value="${esc(p?p.name||'Без названия':'')}" placeholder="Начните вводить продукт" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-label="Продукт"${dis()}><div class="cbl" role="listbox" hidden></div></div>`}
+function comboList(el){
+  const lst=el.parentElement.querySelector('.cbl'),t=normq(el.value),cur=el.dataset.cur===undefined?null:el.dataset.cur;
+  const pp=S.products.list.filter(p=>p.who!=='cats'&&p.name);const pg=peopleGroups(),ord=g=>{const i=pg.indexOf(g);return i<0?99:i};
+  let res=t&&t!==normq(el.dataset.orig)?pp.filter(p=>normq(p.name).includes(t)).sort((a,b)=>(normq(a.name).startsWith(t)?0:1)-(normq(b.name).startsWith(t)?0:1)||a.name.localeCompare(b.name,'ru')).slice(0,15)
+    :pp.slice().sort((a,b)=>ord(a.group)-ord(b.group)||a.name.localeCompare(b.name,'ru'));
+  const exact=pp.some(p=>normq(p.name)===t);
+  let html='',lastG=null;
+  res.forEach((p,i)=>{if(!(t&&t!==normq(el.dataset.orig))&&p.group!==lastG){html+=`<div class="cbg">${esc(p.group)}</div>`;lastG=p.group}
+    html+=`<div class="cbo" role="option" data-pid="${esc(p.id)}" data-ix="${i}"><span>${esc(p.name)}</span><small>${isPcs(p)?`${esc(p.cat||'С1')} · ${fmt(pcsG(p)*num(p.k)/100)} ккал/шт${num(p.price)?' · '+fmt(num(p.price)/(num(p.count)||10),1)+' ₽/шт':''}`:`${fmt(num(p.k))} ккал${R0.per100(p)?' · '+fmt(R0.per100(p),1)+' ₽/100 г':''}`}</small></div>`});
+  if(t&&!exact&&!readonly)html+=`<div class="cbo cbnew" role="option" data-new="1" data-ix="${res.length}"><span>+ Добавить «${esc(el.value.trim())}» в справочник</span><small>КБЖУ и цену заполните потом во вкладке «Продукты»</small></div>`;
+  if(!html)html='<div class="cbg">Ничего не найдено</div>';
+  lst.innerHTML=html;lst.hidden=false;el.setAttribute('aria-expanded','true');el.dataset.ai='-1';
+}
+function comboClose(el){const lst=el.parentElement&&el.parentElement.querySelector('.cbl');if(lst){lst.hidden=true;lst.innerHTML=''}el.setAttribute('aria-expanded','false')}
+function comboPick(el,opt){
+  const path=el.dataset.combo;let pid=opt.dataset.pid;
+  if(opt.dataset.new){const name=el.value.trim().slice(0,120);if(!name)return;const g=guessGroup(name),grp=g&&g!=='cats'?g:'Прочее',np={id:uid('p'),name,who:'people',group:grp,k:0,p:0,f:0,c:0,price:0,pack:0};S.products.list.push(np);commit('products');pid=np.id;flash=`«${name}» добавлен в справочник в группу «${grp}». Заполните КБЖУ и цену во вкладке «Продукты».`}
+  el.dataset.picked='1';comboClose(el);setPath(path,pid);
+  const np=S.products.list.find(x=>x.id===pid),row=path.replace(/\.pid$/,'').split('.').reduce((o,k)=>o&&o[k],S);
+  if(row&&isPcs(np)){if(row.n==null||row.n==='')row.n=2}else if(row&&row.n!=null){delete row.n}
+  focusAfter=path.replace(/\.pid$/,isPcs(np)?'.n':'.g');localRender();
+}
+let R0={per100:()=>0};
+view.addEventListener('focusin',e=>{const el=e.target;if(el.classList&&el.classList.contains('cbi')){el.dataset.orig=el.value;el.dataset.picked='';try{el.select()}catch(_){}R0=calc();comboList(el)}});
+view.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('cbi'))comboList(el)});
+view.addEventListener('pointerdown',e=>{const o=e.target.closest&&e.target.closest('.cbo');if(!o)return;e.preventDefault();const el=o.closest('.cb').querySelector('.cbi');comboPick(el,o)});
+view.addEventListener('keydown',e=>{const el=e.target;if(!el.classList||!el.classList.contains('cbi'))return;const lst=el.parentElement.querySelector('.cbl'),os=[...lst.querySelectorAll('.cbo')];
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(lst.hidden)comboList(el);let i=+el.dataset.ai+(e.key==='ArrowDown'?1:-1);i=Math.max(0,Math.min(os.length-1,i));el.dataset.ai=i;os.forEach((o,k)=>o.classList.toggle('act',k===i));if(os[i])os[i].scrollIntoView({block:'nearest'})}
+  else if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();const o=os[+el.dataset.ai]||(normq(el.value)&&normq(el.value)!==normq(el.dataset.orig)?os[0]:null);if(o)comboPick(el,o);else el.blur()}
+  else if(e.key==='Escape'){el.value=el.dataset.orig||'';comboClose(el);el.blur()}},true);
+view.addEventListener('focusout',e=>{const el=e.target;if(!el.classList||!el.classList.contains('cbi'))return;setTimeout(()=>{if(el.dataset.picked)return;comboClose(el);
+  const t=normq(el.value),m=t&&S.products.list.find(p=>p.who!=='cats'&&normq(p.name)===t);
+  if(m&&t!==normq(el.dataset.orig)){setPath(el.dataset.combo,m.id);localRender()}else el.value=el.dataset.orig||''},120)});
+function vRacion(R){
+  const H=R.people;
+  if(!H.length)return '';
+  if(!H.some(x=>x.m.id===curM))curM=H[0].m.id;
+  const x=H.find(o=>o.m.id===curM),m=x.m,mi=S.members.list.indexOf(m),pp=S.products.list.filter(p=>p.who!=='cats'),base=`days.${curDate}.by.${m.id}`,td=today();
+  const plan=mealPlan(m),keys=MEAL_ORDER.filter(k=>plan.includes(k)||(x.meals[k]&&x.meals[k].length));
+  const head='<thead><tr><th>Продукт</th><th class="r">Граммы</th><th class="r">Ккал</th><th class="r">Белки</th><th class="r">Жиры</th><th class="r">Углев.</th><th class="r">₽</th><th></th></tr></thead>';
+  const meals=keys.map(k=>{const rows=x.meals[k]||[],st=sumRows(rows);
+    return `<div class="meal"><div class="mhead"><h3>${MEALS[k]}</h3><span class="pill">${fmt(st.k)} ккал · ${rub(st.cost)}</span></div>
+    ${rows.length?`<table class="cm rat">${head}<tbody>${rows.map((r,j)=>`<tr><td class="nl">${combo(`${base}.${k}.${j}.pid`,r.r.pid)}</td>${isPcs(r.p)?`<td class="r" data-l="Штуки"><div class="pcs">${inp(`${base}.${k}.${j}.n`,pcsOf(r.r,r.p)||'',{n:true,cls:'sm',ph:'шт',aria:'Штук'})}<span>шт ≈ ${fmt(r.g)} г</span></div></td>`:`<td class="r">${inp(`${base}.${k}.${j}.g`,num(r.r.g)||'',{n:true,cls:'md',ph:'г',aria:'Граммы'})}</td>`}<td class="r">${fmt(r.k)}</td><td class="r">${fmt(r.pr,1)}</td><td class="r">${fmt(r.f,1)}</td><td class="r">${fmt(r.c,1)}</td><td class="r">${r.p&&R.per100(r.p)?rub(r.cost):(r.p?'<span class="warnt">нет цены</span>':'—')}</td><td class="nl">${readonly?'':`<button class="x" data-act="delRow" data-m="${k}" data-i="${j}" data-arm="Удалить?" aria-label="Удалить">×</button>`}</td></tr>`).join('')}</tbody></table>`:''}
+    ${plan.includes(k)?'':'<p class="hint" style="margin:4px 0">Этого приёма нет в текущем плане питания — продукты учтены в итогах дня.</p>'}
+    ${readonly?'':`<button class="addm" data-act="addRow" data-m="${k}">+ Продукт</button>`}</div>`}).join('');
+  const strip=Array.from({length:14},(_,i)=>addDays(td,i-13)).map(ds=>{const t=dparts(ds);return `<button class="dchip${dayHas(ds,m.id)?' on':''}${ds===curDate?' cur':''}" data-act="dayGo" data-d="${ds}" aria-label="${esc(dlabel(ds))}${dayHas(ds,m.id)?', заполнен':''}"><span>${WD[t.w]}</span><b>${t.d}</b></button>`}).join('');
+  const filled=Object.keys(S.days).filter(ds=>dayHas(ds,m.id)).sort().reverse();
+  const prev=filled.find(ds=>ds<curDate),others=H.filter(o=>o.m.id!==m.id&&dayHas(curDate,o.m.id));
+  return `<div>
+  <div class="datebar"><button class="nav" data-act="dayShift" data-n="-1" aria-label="Предыдущий день">‹</button><h3 class="dl">${esc(dlabel(curDate))}</h3><button class="nav" data-act="dayShift" data-n="1" aria-label="Следующий день">›</button>${curDate!==td?'<button data-act="dayToday">Сегодня</button>':''}</div>
+  <div class="strip" role="group" aria-label="Последние 14 дней">${strip}</div>
+  <div class="row dtools"><label class="fld">Любой день<input type="date" id="dpick" value="${curDate}"></label>${filled.length?`<label class="fld">История<select id="dhist"><option value="">${filled.length} ${filled.length%10===1&&filled.length%100!==11?'день':filled.length%10>=2&&filled.length%10<=4&&(filled.length%100<12||filled.length%100>14)?'дня':'дней'} с записями</option>${filled.map(ds=>`<option value="${ds}">${esc(dlabel(ds))}</option>`).join('')}</select></label>`:''}<label class="fld">Приёмов пищи${sel(`members.list.${mi}.mealsN`,String(planN(m)),PLAN_OPTS,{n:true,aria:'Количество приёмов пищи'})}</label></div>
+  <div class="rgrid dayg"><div>${meals}</div>
+  <aside class="card"><p class="lab" style="margin-top:0">За этот день · норма: <b>${goalName(m.goal).toLowerCase()}</b></p>${meters(x,x.tot)}
+  <p class="mo">Стоимость дня: <b>${rub(x.tot.cost)}</b></p>
+  <div class="avg"><p class="lab" style="margin:0 0 4px">В бюджет месяца</p><p class="mo" style="margin:0"><b>${rub(x.month)}</b> — средний день ${rub(x.avg.cost)} × ${fmt(R.D,1)}</p><p class="hint" style="margin:4px 0 0">${x.avgSrc==='days'?`Заполненных дней за последние 30: ${x.avgN}`:x.avgSrc==='template'?'Пока по прежнему рациону: заполните хотя бы один день':'Заполните хотя бы один день'}</p></div>
+  ${readonly?'':`<div class="col"><button data-act="fit"${x.t&&x.tot.k?'':' disabled'}>Подогнать день под норму ккал</button>${prev?`<button data-act="repeat" data-d="${prev}"${x.rows.length?' data-arm="Заменить этот день?"':''}>Повторить ${esc(dlabel(prev).split(' · ')[0])}</button>`:''}${others.map(o=>`<button data-act="copy" data-id="${esc(o.m.id)}"${x.rows.length?' data-arm="Заменить этот день?"':''}>Скопировать день: ${esc(o.m.name)}</button>`).join('')}${x.rows.length?'<button data-act="clearDay" data-arm="Очистить весь день?">Очистить день</button>':''}</div>`}</aside></div>
+  <p class="hint">Каждый день хранится отдельно — к нему можно вернуться через полоску дней, календарь или историю. Вес — в том виде, для которого указано КБЖУ: крупы обычно в сухом виде, мясо и рыба — в сыром.</p></div>`;
+}
+let ptab='day';
+function vPitanie(R){
+  const H=R.people;
+  if(!H.length)return '<section><h2>Питание</h2><p class="hint">Добавьте человека: «Настройки» › «Семья и питомцы».</p></section>';
+  if(!H.some(x=>x.m.id===curM))curM=H[0].m.id;
+  const x=H.find(o=>o.m.id===curM),m=x.m,t=x.t,L=checks(m),due=nextDue(m),overdue=!L.length||due<=today();
+  const lw=[...L].reverse().find(e=>num(e.weight)>0);
+  const tabs=[['day','День'],['week','Неделя'],['check','Замеры'],['goal','Цель и норма']];
+  const body=ptab==='week'?vWeek(R,x):ptab==='check'?vCheck(R,x):ptab==='goal'?goalCard(m,S.members.list.indexOf(m)):vRacion(R);
+  return `<section><h2>Питание</h2>${flash?`<p class="note">${esc(flash)}</p>`:''}
+  <div class="seg pick" role="group" aria-label="Чьё питание">${H.map(o=>`<button data-act="selM" data-id="${esc(o.m.id)}" aria-pressed="${o.m.id===curM}">${esc(o.m.name)}</button>`).join('')}</div>
+  <div class="phead"><span class="pill">${goalName(m.goal)}</span>${t?`<span class="tgt">${macroLine(t)}</span>`:'<span class="hint" style="margin:0">Норма не задана</span>'}${num(m.adj)?`<span class="pill">поправка ${sg(num(m.adj))}%</span>`:''}
+  <span class="pnext${overdue?' bad':''}">${L.length?(overdue?'Пора внести замеры':`Замеры: следующие ${esc(shortD(due))}`)+(lw?` · ${fmt(num(lw.weight),1)} кг`:''):'Замеров ещё нет'}</span></div>
+  <div class="seg ptabs" role="tablist" aria-label="Разделы питания">${tabs.map(([k,l])=>`<button role="tab" data-act="ptab" data-v="${k}" aria-pressed="${ptab===k}" aria-selected="${ptab===k}">${l}${k==='check'&&overdue?' <i class="dot"></i>':''}</button>`).join('')}</div>
+  ${body}</section>`;
+}
+function vWeek(R,x){
+  const m=x.m,t=x.t,ws=weekStart(curDate),we=addDays(ws,6),tots=Array.from({length:7},(_,i)=>addDays(ws,i)).map(ds=>({ds,v:dayTotals(ds,m.id,R.P)}));
+  const logged=tots.filter(d=>d.v),n=logged.length,sum=logged.reduce((a,d)=>({k:a.k+d.v.k,p:a.p+d.v.p,f:a.f+d.v.f,c:a.c+d.v.c,cost:a.cost+d.v.cost}),{k:0,p:0,f:0,c:0,cost:0});
+  const avg=n?{k:sum.k/n,p:sum.p/n,f:sum.f/n,c:sum.c/n}:{k:0,p:0,f:0,c:0};
+  const maxK=Math.max(t?t.k*1.35:0,...logged.map(d=>d.v.k),1);
+  const A=ws.split('-'),B=we.split('-'),lbl=`${+A[2]} ${MON[+A[1]-1]} — ${+B[2]} ${MON[+B[1]-1]}`;
+  const rows=tots.map(({ds,v})=>{const p=dparts(ds),r=t&&v?v.k/t.k:0,cls=!v||!t?'':r<0.9?'lo':r>1.1?'hi':'';
+    return `<button class="wrow${ds===curDate?' cur':''}${ds===today()?' today':''}" data-act="weekDay" data-d="${ds}"><span class="wd">${WD[p.w]}, ${p.d}</span><span class="wbar"><i class="${cls}" style="width:${v?Math.min(100,v.k/maxK*100).toFixed(1):0}%"></i>${t?`<em style="left:${(t.k/maxK*100).toFixed(1)}%"></em>`:''}</span><span class="wk">${v?fmt(v.k)+' ккал':'нет записей'}</span><span class="wm">${v?`Б ${fmt(v.p)} · Ж ${fmt(v.f)} · У ${fmt(v.c)} · ${rub(v.cost)}`:''}</span></button>`}).join('');
+  const TAG={todo:'Заполнить',warn:'Внимание',info:'Совет',ok:'Хорошо'},an=weekAnalysis(x,avg,n,tots,R);
+  const bk=num(m.base&&m.base.k),est=bk&&n?(sum.k-bk*n)/7700:null;
+  return `<div class="datebar"><button class="nav" data-act="weekShift" data-n="-1" aria-label="Предыдущая неделя">‹</button><h3 class="dl">${lbl}</h3><button class="nav" data-act="weekShift" data-n="1" aria-label="Следующая неделя">›</button>${ws!==weekStart(today())?'<button data-act="weekNow">Эта неделя</button>':''}</div>
+  <div class="rgrid dayg"><div class="card wlist">${rows}<p class="hint" style="margin:10px 0 0">Черта — дневная норма. Нажмите на день, чтобы открыть его.</p></div>
+  <aside class="card"><p class="lab" style="margin-top:0">Заполнено <b>${n} из 7</b> дней · в среднем за день</p>${t&&n?meters({t},avg):`<p class="hint">${t?'Нет записей за эту неделю.':'Нет нормы.'}</p>`}
+  ${t?`<p class="mo">За неделю: <b>${fmt(sum.k)}</b> из ${fmt(t.k*7)} ккал</p>`:''}<p class="mo">Стоимость недели: <b>${rub(sum.cost)}</b></p>
+  ${est!=null?`<p class="hint" style="margin:6px 0 0">Оценка по калориям: ${est>0?'+':''}${fmt(est,2)} кг за заполненные дни (1 кг ≈ 7700 ккал относительно базовой нормы). Сверяйте с замерами.</p>`:''}</aside></div>
+  <h3 class="sub">Анализ недели</h3><ul class="recs">${an.map(r=>`<li><span class="tag ${r.lvl}">${TAG[r.lvl]}</span><div><b>${esc(r.title)}</b><p>${esc(r.text)}</p></div></li>`).join('')}</ul>`;
+}
+function weekAnalysis(x,avg,n,tots,R){
+  const t=x.t,out=[],add=(lvl,title,text)=>out.push({lvl,title,text});
+  if(!n){add('todo','Нет записей за неделю','Заполните хотя бы несколько дней — появится анализ КБЖУ.');return out}
+  if(n<5)add('info',`Заполнено ${n} из 7 дней`,'Выводы приблизительные: для точного анализа нужны 5–7 дней.');
+  if(!t){add('todo','Задайте норму','Без нормы КБЖУ анализ недели невозможен — «Цель и норма».');return out}
+  const rk=avg.k/t.k;
+  if(rk>1.1)add('warn',`Калорий больше нормы: ${fmt(rk*100)}%`,`В среднем +${fmt(avg.k-t.k)} ккал в день. Уменьшите порции или замените калорийные продукты.`);
+  else if(rk<0.9)add('warn',`Калорий меньше нормы: ${fmt(rk*100)}%`,`В среднем −${fmt(t.k-avg.k)} ккал в день. Сильный недобор мешает держать режим и сохранять мышцы.`);
+  else add('ok','Калории в пределах нормы',`В среднем ${fmt(avg.k)} из ${fmt(t.k)} ккал в день.`);
+  if(t.p&&avg.p<t.p*0.9){const best=S.products.list.filter(p=>p.who!=='cats'&&R.per100(p)>0&&num(p.p)>=8&&num(p.k)>0&&4*num(p.p)/num(p.k)>=0.3).sort((a,b)=>R.per100(a)/num(a.p)-R.per100(b)/num(b.p))[0];
+    add('warn',`Мало белка: ${fmt(avg.p)} из ${fmt(t.p)} г`,`Не хватает около ${fmt(t.p-avg.p)} г в день.${best?` Дешевле всего добрать: ${best.name}, около ${fmt((t.p-avg.p)/num(best.p)*100)} г в день.`:''}`)}
+  if(t.f&&avg.f<t.f*0.8)add('warn',`Мало жиров: ${fmt(avg.f)} из ${fmt(t.f)} г`,'Жиры нужны для гормонов и усвоения витаминов: добавьте рыбу, яйца, орехи или масло.');
+  else if(t.f&&avg.f>t.f*1.2)add('warn',`Много жиров: ${fmt(avg.f)} из ${fmt(t.f)} г`,'Проверьте масло, сыр, жирное мясо и орехи — это самые калорийные позиции.');
+  if(t.c&&avg.c>t.c*1.15)add('info',`Углеводов больше нормы: ${fmt(avg.c)} из ${fmt(t.c)} г`,'Сократите порции круп, хлеба, сладкого или сладких напитков.');
+  const ks=tots.filter(d=>d.v).map(d=>d.v.k);
+  if(ks.length>=3&&Math.max(...ks)-Math.min(...ks)>0.4*t.k)add('info','Калорийность сильно скачет',`От ${fmt(Math.min(...ks))} до ${fmt(Math.max(...ks))} ккал. Ровный рацион легче держать и проще анализировать.`);
+  return out;
+}
+function vCheck(R,x){
+  const m=x.m,mi=S.members.list.indexOf(m),L=checks(m),last=L[L.length-1],an=checkAnalysis(m);
+  const lastOf=k=>{const e=[...L].reverse().find(v=>num(v[k])>0);return e?num(e[k]):''};
+  const W=L.filter(e=>num(e.weight)>0);
+  let chart='';
+  if(W.length>=2){const ws=W.map(e=>num(e.weight)),mn=Math.min(...ws),mx=Math.max(...ws),pad=Math.max(0.5,(mx-mn)*0.15),lo=mn-pad,hi=mx+pad,span=Math.max(1,dBetween(W[0].date,W[W.length-1].date));
+    const pts=W.map(e=>({x:dBetween(W[0].date,e.date)/span*100,y:(1-(num(e.weight)-lo)/(hi-lo))*100,e}));
+    chart=`<div class="wchart"><div class="wy"><span>${fmt(hi,1)}</span><span>${fmt(lo,1)}</span></div><div class="wplot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${pts.map(p=>`<i style="left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%" title="${esc(shortD(p.e.date))}: ${fmt(num(p.e.weight),1)} кг"></i>`).join('')}</div><div class="wx"><span>${esc(shortD(W[0].date))}</span><span>${esc(shortD(W[W.length-1].date))}</span></div></div>`}
+  const hist=[...L].reverse().map((e,j,arr)=>{const pv=arr.slice(j+1).find(v=>num(v.weight)>0),dw=num(e.weight)&&pv?num(e.weight)-num(pv.weight):null;
+    return `<tr><td class="nl"><b>${esc(shortD(e.date))}</b></td>${MEAS.map(([k])=>`<td class="r">${num(e[k])?fmt(num(e[k]),1):'—'}${k==='weight'&&dw!=null?` <small class="${dw>0?'up':'down'}">${dw>0?'+':''}${fmt(dw,1)}</small>`:''}</td>`).join('')}<td class="nl">${readonly?'':`<button class="x" data-act="delCheck" data-d="${e.date}" data-arm="Удалить?" aria-label="Удалить замер">×</button>`}</td></tr>`}).join('');
+  const TONE={need:'todo',short:'info',adh:'warn',ok:'ok',recomp:'ok',floor:'warn',adjust:'info'},TAG={todo:'Заполнить',warn:'Внимание',info:'Совет',ok:'Хорошо'};
+  return `<div class="rgrid"><div>
+  ${readonly?'':`<article class="card ckform"><div class="head"><h3>Новый замер</h3>${sel(`members.list.${mi}.checkFreq`,m.checkFreq==='month'?'month':'week',[['week','Отчёт раз в неделю'],['month','Отчёт раз в месяц']],{aria:'Как часто'})}</div>
+    <div class="g4"><label>Дата<input type="date" id="ck_date" value="${today()}"></label>${MEAS.map(([k,l,u])=>`<label>${l}, ${u}<input id="ck_${k}" inputmode="decimal" class="n" placeholder="${esc(lastOf(k)?fmt(lastOf(k),1):'—')}"></label>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="pri" data-act="saveCheck">Сохранить замер</button><span class="hint" style="margin:0">Взвешивайтесь утром натощак; обхваты — по сантиметровой ленте, в одних и тех же местах.</span></div></article>`}
+  <h3 class="sub">Вывод</h3><ul class="recs"><li><span class="tag ${TONE[an.state]}">${TAG[TONE[an.state]]}</span><div><b>${an.state==='adjust'?`Поправка калорий ${sg(an.adj)}%`:an.state==='ok'?'Всё идёт по плану':an.state==='recomp'?'Вес стоит, объёмы уходят':an.state==='adh'?'Сначала — режим':an.state==='floor'?'Не снижайте калории дальше':'Пока мало данных'}</b><p>${esc(an.text)}</p>
+    ${an.state==='adjust'&&!readonly?`<div class="row" style="margin-top:10px"><button class="pri" data-act="applyAdj" data-id="${esc(m.id)}" data-v="${an.adj}">Применить: ${sg(an.adj)}% калорий</button></div>`:''}</div></li></ul>
+  ${chart?`<h3 class="sub">Вес</h3>${chart}`:''}
+  </div><aside class="card"><p class="lab" style="margin-top:0">История замеров</p>${L.length?`<div class="scroll"><table class="cks"><thead><tr><th>Дата</th>${MEAS.map(([,l])=>`<th class="r">${l}</th>`).join('')}<th></th></tr></thead><tbody>${hist}</tbody></table></div>`:'<p class="hint">Пока пусто.</p>'}</aside></div>`;
+}
+function weightTrend(m){
+  const W=checks(m).filter(e=>num(e.weight)>0);if(!W.length)return null;
+  const cur=W[W.length-1],start=W[0],from=addDays(cur.date,-42),pts=W.filter(e=>e.date>=from);
+  let rate=null;if(pts.length>=2&&dBetween(pts[0].date,cur.date)>=6){const xs=pts.map(e=>dBetween(pts[0].date,e.date)),ys=pts.map(e=>num(e.weight)),n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2}rate=sxx?sxy/sxx*7:null}
+  return {W,cur,start,rate};
+}
+function personGoal(x,R){
+  const m=x.m,t=x.t,tw=num(m.tw),wt=weightTrend(m),L=checks(m),due=nextDue(m),an=checkAnalysis(m),goal=m.goal||'keep',td=today();
+  const last7=Array.from({length:7},(_,i)=>addDays(td,i-6)).map(ds=>({ds,v:dayTotals(ds,m.id,R.P)})),lg=last7.filter(d=>d.v),n7=lg.length;
+  const avg7=n7?{k:lg.reduce((a,d)=>a+d.v.k,0)/n7,p:lg.reduce((a,d)=>a+d.v.p,0)/n7,f:lg.reduce((a,d)=>a+d.v.f,0)/n7,c:lg.reduce((a,d)=>a+d.v.c,0)/n7}:null;
+  let streak=0;{let ds=dayTotals(td,m.id,R.P)?td:addDays(td,-1);while(dayTotals(ds,m.id,R.P)&&streak<400){streak++;ds=addDays(ds,-1)}}
+  const cur=wt?num(wt.cur.weight):num(m.weight)||0,start=wt?num(wt.start.weight):0;
+  let pct=null,reached=false,eta=null,wrong=false,slow=false;
+  if(tw&&cur){if(goal==='cut')reached=cur<=tw;else if(goal==='bulk')reached=cur>=tw;else reached=Math.abs(cur-tw)<=0.5;
+    if(start&&Math.abs(start-tw)>0.05&&goal!=='keep')pct=Math.max(0,Math.min(100,(start-cur)/(start-tw)*100));
+    if(!reached&&wt&&wt.rate!=null){const need=tw-cur;if(Math.sign(need)===Math.sign(wt.rate)&&Math.abs(wt.rate)>=0.1){const wk=need/wt.rate;if(wk<=78)eta=addDays(td,Math.round(wk*7));else slow=true}else if(Math.abs(wt.rate)>=0.1)wrong=true;else slow=true}}
+  const recs=[],add=(lvl,title,text,btn)=>recs.push({lvl,title,text,btn});
+  if(!t)add('todo','Задайте норму КБЖУ','Без нормы нельзя оценить питание.',{act:'goPtab',v:'goal',l:'Цель и норма'});
+  if(reached&&goal!=='keep')add('ok','Целевой вес достигнут',`Сейчас ${fmt(cur,1)} кг при цели ${fmt(tw,1)} кг. Переключите цель на «Удержание», чтобы закрепить результат.`,{act:'setGoalKeep',l:'Перейти на удержание'});
+  if(!L.length)add('todo','Внесите первый замер','Вес и обхваты — точка отсчёта для прогресса.',{act:'goPtab',v:'check',l:'Внести замер'});
+  else if(due<=td)add('todo','Пора внести замеры',`Последний — ${shortD(L[L.length-1].date)}, отчёт ${m.checkFreq==='month'?'раз в месяц':'раз в неделю'}.`,{act:'goPtab',v:'check',l:'Внести замер'});
+  if(an.state==='adjust')add('info',`Поправка калорий ${sg(an.adj)}%`,an.text,{act:'applyAdj',id:m.id,v:an.adj,l:`Применить ${sg(an.adj)}%`});
+  else if(an.state==='adh'||an.state==='floor')add('warn',an.state==='adh'?'Сначала — режим':'Не снижайте калории дальше',an.text);
+  else if(an.state==='ok'||an.state==='recomp')add('ok',an.state==='ok'?'Темп по плану':'Объёмы уходят',an.text);
+  if(wrong&&!reached)add('warn','Вес движется не к цели',`Тренд ${sg(wt.rate,2)} кг в неделю, а до цели нужно ${tw>cur?'набрать':'сбросить'} ${fmt(Math.abs(tw-cur),1)} кг.`);
+  if(t&&n7<4)add('todo',`Дневник: ${n7} из 7 дней`,'Заполняйте хотя бы 5 дней в неделю — тогда выводы точнее.',{act:'goPtab',v:'day',l:'Открыть дневник'});
+  if(t&&avg7&&n7>=3){const r=avg7.k/t.k;if(r>1.1)add('warn',`Калорий ${fmt(r*100)}% нормы за неделю`,`В среднем +${fmt(avg7.k-t.k)} ккал в день.`,{act:'goPtab',v:'week',l:'Анализ недели'});else if(r<0.9)add('warn',`Калорий ${fmt(r*100)}% нормы за неделю`,`В среднем −${fmt(t.k-avg7.k)} ккал в день.`,{act:'goPtab',v:'week',l:'Анализ недели'});
+    if(t.p&&avg7.p<t.p*0.9)add('warn','Мало белка',`В среднем ${fmt(avg7.p)} из ${fmt(t.p)} г в день.`,{act:'goPtab',v:'week',l:'Анализ недели'})}
+  if(!tw&&goal!=='keep')add('info','Задайте целевой вес','С ним появятся процент выполнения и прогноз даты.',{act:'goPtab',v:'goal',l:'Цель и норма'});
+  const ord={todo:1,warn:2,info:3,ok:4};recs.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);
+  const status=reached?['ok','Цель достигнута']:!t?['todo','Нет нормы']:!L.length?['todo','Нет замеров']:due<=td?['warn','Пора на замеры']:an.state==='adjust'?['info','Нужна корректировка']:an.state==='adh'?['warn','Держите норму']:wrong?['warn','Не к цели']:(an.state==='ok'||an.state==='recomp')?['ok','По плану']:['info','Мало данных'];
+  return {m,t,tw,wt,cur,start,pct,reached,eta,slow,n7,avg7,streak,recs,status,L};
+}
+function vCeli(R){
+  const TAG={todo:'Заполнить',warn:'Внимание',info:'Совет',ok:'Хорошо'};
+  const people=R.people.map(x=>personGoal(x,R));
+  const card=g=>{const m=g.m,L=g.L,first=L[0],last=L[L.length-1],dwa=first&&last&&num(first.waist)&&num(last.waist)?num(last.waist)-num(first.waist):null,dhi=first&&last&&num(first.hips)&&num(last.hips)?num(last.hips)-num(first.hips):null;
+    return `<article class="card gcard"><div class="head"><h3>${esc(m.name)}</h3><span class="tag ${g.status[0]}">${g.status[1]}</span></div>
+    <p class="hint" style="margin:0 0 12px">${goalName(m.goal)}${g.t?` · ${fmt(g.t.k)} ккал · Б ${fmt(g.t.p)} · Ж ${fmt(g.t.f)} · У ${fmt(g.t.c)}`:''}${num(m.adj)?` · поправка ${sg(num(m.adj))}%`:''}</p>
+    <div class="gstats">
+      <div><span>Вес сейчас</span><b>${g.cur?fmt(g.cur,1)+' кг':'—'}</b>${g.start&&g.cur&&L.length>1?`<small>${sg(g.cur-g.start,1)} кг с ${esc(shortD(g.wt.start.date))}</small>`:''}</div>
+      <div><span>Цель</span><b>${g.tw?fmt(g.tw,1)+' кг':'не задана'}</b>${g.tw&&g.cur?`<small>${g.reached?'достигнута':`осталось ${fmt(Math.abs(g.tw-g.cur),1)} кг`}</small>`:''}</div>
+      <div><span>Темп</span><b>${g.wt&&g.wt.rate!=null?sg(g.wt.rate,2)+' кг/нед':'—'}</b>${g.eta?`<small>цель ≈ ${esc(dlabel(g.eta).split(', ')[1].split(' · ')[0])}</small>`:g.slow?'<small>слишком медленно для прогноза</small>':''}</div>
+      <div><span>Дневник</span><b>${g.n7} из 7 дней</b><small>${g.streak?`подряд: ${g.streak} дн.`:'серии нет'}</small></div>
+    </div>
+    ${g.pct!=null?`<div class="gprog"><div class="bar"><i style="width:${g.pct.toFixed(1)}%"></i></div><span>${fmt(g.pct)}% пути</span></div>`:''}
+    ${dwa!=null||dhi!=null?`<p class="hint" style="margin:8px 0 0">С первого замера: ${dwa!=null?`талия ${sg(dwa,1)} см`:''}${dwa!=null&&dhi!=null?', ':''}${dhi!=null?`бёдра ${sg(dhi,1)} см`:''}</p>`:''}
+    ${g.t&&g.avg7?`<p class="lab">Последние 7 дней · в среднем за день</p>${meters({t:g.t},g.avg7)}`:''}
+    <p class="lab">Рекомендации</p>
+    <ul class="grecs">${g.recs.length?g.recs.slice(0,5).map(r=>`<li><span class="tag ${r.lvl}">${TAG[r.lvl]}</span><div><b>${esc(r.title)}</b><p>${esc(r.text)}</p>${r.btn&&!(readonly&&['applyAdj','setGoalKeep'].includes(r.btn.act))?`<button class="mini" data-act="${r.btn.act}" data-id="${esc(r.btn.id||m.id)}"${r.btn.v!=null?` data-v="${esc(r.btn.v)}"`:''}>${esc(r.btn.l)}</button>`:''}</div></li>`).join(''):'<li><div><p>Замечаний нет.</p></div></li>'}</ul>
+    </article>`};
+  const pets=R.cats.map(c=>{const m=c.m,f=petF(m).find(x=>x[0]===(num(m.factor)||1.2)),rs=[];
+    if(!num(m.weight))rs.push(['todo','Укажите вес — от него считается корм.']);
+    if(c.feeds.some(x=>x.noK))rs.push(['todo','Укажите калорийность корма на 100 г.']);
+    if(c.feeds.length&&Math.abs(c.shareSum-100)>0.5)rs.push(['warn',`Доли корма в сумме ${fmt(c.shareSum)}%, а нужно 100%.`]);
+    rs.push(['info',num(m.factor)===0.8?'Режим снижения веса: взвешивайте раз в 2 недели и согласуйте план с ветеринаром.':'Взвешивайте раз в месяц и обновляйте вес — порция пересчитается.']);
+    return `<article class="card gcard"><div class="head"><h3>${esc(m.name)}</h3><span class="pill">${esc(f?f[1]:'')}</span></div>
+    <div class="gstats"><div><span>Вес</span><b>${num(m.weight)?fmt(num(m.weight),1)+' кг':'—'}</b></div><div><span>Нужно в день</span><b>${c.kcal?fmt(c.kcal)+' ккал':'—'}</b></div><div><span>Корм в день</span><b>${c.feeds.filter(x=>x.p&&x.g).map(x=>fmt(x.g)+' г').join(' + ')||'—'}</b></div><div><span>В месяц</span><b>${rub(c.month)}</b></div></div>
+    <ul class="grecs">${rs.map(([l,t])=>`<li><span class="tag ${l}">${TAG[l]}</span><div><p>${esc(t)}</p></div></li>`).join('')}</ul>
+    <a class="btnlink" href="#semya">Изменить в настройках</a></article>`}).join('');
+  const sum=people.map(g=>`<div class="gsum"><b>${esc(g.m.name)}</b><span class="tag ${g.status[0]}">${g.status[1]}</span><span>${g.tw&&g.cur?(g.reached?'цель достигнута':`${fmt(g.cur,1)} → ${fmt(g.tw,1)} кг${g.pct!=null?` · ${fmt(g.pct)}%`:''}`):goalName(g.m.goal)}</span></div>`).join('');
+  return `<section><h2>Цели</h2><p class="hint">Сводка по каждому члену семьи: где вы сейчас, как движетесь к цели и что сделать дальше. Данные берутся из дневника питания и замеров.</p>
+  ${flash?`<p class="note">${esc(flash)}</p>`:''}
+  ${people.length?`<div class="gsums">${sum}</div><div class="cards gcards">${people.map(card).join('')}</div>`:'<p class="hint">Добавьте людей: «Настройки» › «Семья и питомцы».</p>'}
+  ${pets?`<h3 class="sub">Питомцы</h3><div class="cards gcards">${pets}</div>`:''}
+  <p class="hint">Темп и прогноз — по замерам веса за последние 6 недель. Ориентиры: похудение 0,25–1% веса в неделю, набор 0,1–0,6%. Это не медицинская рекомендация.</p></section>`;
+}
+function vRashody(R){
+  return `<section><h2>Платежи и расходы</h2><p class="hint">Сумма — за один платёж. «Раз в N мес»: 1 — каждый месяц, 3 — раз в квартал, 6 — раз в полгода, 12 — раз в год. Для БАДов: банки хватает на 60 дней — укажите 2.</p>
+  <div class="cards ex">${SECS.map(([k,l])=>{const items=S.expenses.list.map((e,i)=>[e,i]).filter(([e])=>e.sec===k);
+    return `<article class="card"><div class="head"><h3>${l}</h3><span class="pill">${rub(R.sec[k])} в месяц</span></div>
+    <table class="cm exp"><thead><tr><th>Статья</th><th class="r">Сумма, ₽</th><th class="r">Раз в N мес</th><th class="r">В месяц</th><th></th></tr></thead><tbody>
+    ${items.map(([e,i])=>`<tr><td class="nl">${inp(`expenses.list.${i}.name`,e.name,{aria:'Статья',ph:'Название'})}</td><td class="r">${inp(`expenses.list.${i}.amount`,num(e.amount)||'',{n:true,miss:!num(e.amount),ph:'—',cls:'md',aria:'Сумма'})}</td><td class="r">${inp(`expenses.list.${i}.every`,num(e.every)||1,{n:true,cls:'sm',aria:'Раз в N месяцев'})}</td><td class="r">${rub(num(e.amount)/(num(e.every)||1))}</td><td class="nl">${delBtn('delExp',i)}</td></tr>`).join('')||'<tr><td colspan="5" class="hint">Пока пусто</td></tr>'}
+    </tbody></table>${readonly?'':`<div class="row" style="margin-top:8px"><button data-act="addExp" data-sec="${k}">+ Статья</button></div>`}</article>`}).join('')}</div>
+  <p class="hint">Продукты (${rub(R.foodP)}) и корм для питомцев (${rub(R.foodC)}) считаются автоматически из рациона и справочника.</p></section>`;
+}
+function vParametry(){
+  const s=S.settings;
+  return `${flash?`<p class="note">${esc(flash)}</p>`:''}<section><h2>Коэффициенты целей</h2><p class="hint">На сколько процентов итоговая норма отличается от базовой. Углеводы — остаток: (Δккал − 4 × ΔБ − 9 × ΔЖ) ÷ 4.</p>
+  <div class="scroll"><table style="max-width:620px"><thead><tr><th>Цель</th><th class="r">Калории, %</th><th class="r">Белки, %</th><th class="r">Жиры, %</th></tr></thead><tbody>
+  ${GOALS.map(([g,l])=>`<tr><td>${l}</td>${[['k','Калории'],['p','Белки'],['f','Жиры']].map(([k,a])=>`<td class="r">${inp(`settings.goals.${g}.${k}`,num(s.goals[g][k]),{n:true,cls:'sm',aria:`${l}: ${a}`})}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+  <section><h2>Доход и резервы</h2><div class="g3">
+  <label>Резерв на непредвиденное, % от расходов${inp('settings.reservePct',num(s.reservePct),{n:true})}</label>
+  <label>Накопления, % от дохода на руки${inp('settings.savingsPct',num(s.savingsPct),{n:true})}</label>
+  <label>НДФЛ, %${inp('settings.taxPct',num(s.taxPct),{n:true})}</label>
+  <label>Дней в месяце для расчёта питания${inp('settings.days',num(s.days),{n:true})}</label></div>
+  <p class="hint">Необходимый доход на руки = (расходы + резерв) ÷ (1 − доля накоплений). До вычета налога = доход на руки ÷ (1 − НДФЛ). Ставку налога сверьте со своим доходом.</p></section>
+  ${STANDALONE?`<section><h2>Данные и резервная копия</h2><p class="hint">Тестовая версия хранит всё только в этом браузере. Сохраняйте резервную копию, чтобы не потерять данные при очистке браузера или перенести их на другое устройство.</p>
+  <div class="row"><button class="pri" data-act="exportData">Сохранить резервную копию</button><button data-act="importData">Восстановить из файла</button><button class="danger" data-act="resetAll" data-arm="Удалить ВСЕ данные?">Начать с нуля</button></div></section>`:''}
+  <section${STANDALONE?' hidden':''}><h2>Совместный доступ</h2><p class="hint">Данные хранятся в общей базе этой страницы: всё, что вносит один, сразу видит второй. Чтобы второй человек мог вносить изменения, откройте доступ к странице через «Поделиться» с правом редактирования. Если вы оба одновременно правите один раздел, сохранится последнее изменение.</p></section>`;
+}
+const ROUTES={obzor:['Обзор',vObzor],celi:['Цели',vCeli],pitanie:['Питание',vPitanie],rashody:['Расходы',vRashody],semya:['Семья и питомцы',vSemya],produkty:['Продукты',vProdukty],parametry:['Параметры',vParametry]};
+const MAIN_R=['obzor','celi','pitanie','rashody'],SET_R=['produkty','semya','parametry'];let lastSet='produkty';
+const route=()=>{let h=location.hash.slice(1);if(h==='racion'){ptab='day';h='pitanie'}return ROUTES[h]?h:'obzor'};
+const GEAR='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>';
+
+/* ---------- мастер первого запуска ---------- */
+const needWizard=()=>mode==='local'&&!S.settings.onboarded&&!S.members.list.length;
+const newPerson=()=>({name:'',sex:'f',age:'',height:'',weight:'',act:1.375,goal:'keep',tw:''});
+const wz={step:0,people:[newPerson()],pets:[],exp:{rent:'',net:'',mobile:'',gym:''},income:'',err:''};
+function calcBase(o){const w=num(o.weight),h=num(o.height),a=num(o.age);if(!(w&&h&&a))return {};const k=Math.round((10*w+6.25*h-5*a+(o.sex==='m'?5:-161))*(num(o.act)||1.375)/10)*10,p=Math.round(1.6*w),f=Math.round(0.9*w);return {k,p,f,c:Math.max(0,Math.round((k-4*p-9*f)/4))}}
+function wzField(path,val,o={}){return `<input data-wz="${esc(path)}"${o.n?' inputmode="decimal" data-t="n" class="n"':''} value="${esc(val??'')}" placeholder="${esc(o.ph||'')}"${o.aria?` aria-label="${esc(o.aria)}"`:''}>`}
+function wzSeg(path,val,opts){return `<div class="seg">${opts.map(([v,l])=>`<button data-act="wzSet" data-k="${esc(path)}" data-v="${esc(v)}" aria-pressed="${String(val)===String(v)}">${l}</button>`).join('')}</div>`}
+function wzSel(path,val,opts){return `<select data-wz="${esc(path)}"${typeof opts[0][0]==='number'?' data-t="n"':''}>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(val)?' selected':''}>${esc(l)}</option>`).join('')}</select>`}
+function vWizard(){
+  const st=wz.step,steps=['Начало','Семья','Питомцы','Расходы','Готово'];
+  const bar=`<ol class="wzsteps">${steps.map((l,i)=>`<li class="${i<st?'done':i===st?'cur':''}">${l}</li>`).join('')}</ol>`;
+  let body='';
+  if(st===0)body=`<h2>Добро пожаловать</h2><p class="lead">Это планнер семейного бюджета, который считает питание по КБЖУ и подсказывает, где сэкономить.</p>
+    <ul class="wzlist"><li>нормы КБЖУ для каждого и цель: похудение, удержание или набор;</li><li>дневник питания по дням и приёмам пищи, недельный анализ;</li><li>замеры веса и обхватов, прогресс к цели и подсказки по корректировке;</li><li>питание питомцев, платежи и необходимый доход.</li></ul>
+    <p class="note">Это тестовая версия. Все данные хранятся только в этом браузере: на другом устройстве их не будет. Резервную копию можно сохранить в «Настройки» › «Параметры».</p>
+    <p class="hint">Справочник продуктов уже заполнен базовыми КБЖУ — цены можно указать потом.</p>
+    <div class="row wznav"><button class="pri" data-act="wzNext">Начать</button><button data-act="wzSkip">Пропустить и заполнить самому</button></div>`;
+  if(st===1)body=`<h2>Кто в семье</h2><p class="hint">Рост, вес и возраст нужны, чтобы рассчитать норму КБЖУ (формула Миффлина — Сан Жеора). Их можно оставить пустыми и заполнить позже.</p>
+    ${wz.people.map((o,i)=>{const b=calcBase(o);return `<article class="card wzcard"><div class="head"><label class="fld" style="max-width:none">Имя${wzField(`people.${i}.name`,o.name,{ph:'Например, Аня'})}</label>${wz.people.length>1?`<button class="x" data-act="wzDel" data-k="people" data-i="${i}" aria-label="Убрать">×</button>`:''}</div>
+      <div class="g4"><label>Пол${wzSel(`people.${i}.sex`,o.sex,[['f','Женский'],['m','Мужской']])}</label><label>Возраст${wzField(`people.${i}.age`,o.age,{n:true,ph:'лет'})}</label><label>Рост, см${wzField(`people.${i}.height`,o.height,{n:true})}</label><label>Вес, кг${wzField(`people.${i}.weight`,o.weight,{n:true})}</label></div>
+      <label class="full">Активность${wzSel(`people.${i}.act`,String(o.act),ACT.map(([v,l])=>[String(v),l]))}</label>
+      <p class="lab">Цель</p>${wzSeg(`people.${i}.goal`,o.goal,GOALS)}
+      ${o.goal!=='keep'?`<label class="fld" style="margin-top:10px">Целевой вес, кг (необязательно)${wzField(`people.${i}.tw`,o.tw,{n:true})}</label>`:''}
+      <p class="hint" style="margin:10px 0 0">${b.k?`Базовая норма: ${fmt(b.k)} ккал · Б ${b.p} · Ж ${b.f} · У ${b.c}`:'Норма появится, когда будут возраст, рост и вес.'}</p></article>`}).join('')}
+    <div class="row"><button data-act="wzAdd" data-k="people">+ Ещё человек</button></div>`;
+  if(st===2)body=`<h2>Питомцы</h2><p class="hint">Для кошек и собак приложение посчитает суточную калорийность и граммы корма. Если питомцев нет — просто нажмите «Дальше».</p>
+    ${wz.pets.map((o,i)=>`<article class="card wzcard"><div class="head"><label class="fld" style="max-width:none">Кличка${wzField(`pets.${i}.name`,o.name,{ph:'Например, Барсик'})}</label><button class="x" data-act="wzDel" data-k="pets" data-i="${i}" aria-label="Убрать">×</button></div>
+      <div class="g4"><label>Вид${wzSel(`pets.${i}.species`,o.species,[['cat','Кошка / кот'],['dog','Собака']])}</label><label>Вес, кг${wzField(`pets.${i}.weight`,o.weight,{n:true})}</label><label style="grid-column:span 2">Состояние${wzSel(`pets.${i}.factor`,String(o.factor),petF(o).map(([v,l])=>[String(v),l]))}</label></div></article>`).join('')||'<p class="hint">Питомцев пока нет.</p>'}
+    <div class="row"><button data-act="wzAdd" data-k="pets">+ Питомец</button></div>`;
+  if(st===3)body=`<h2>Обязательные платежи</h2><p class="hint">Суммы в рублях за месяц. Всё можно поменять потом во вкладке «Расходы» и добавить другие статьи: БАДы, анализы, ветеринар.</p>
+    <div class="g4 wzexp">${[['rent','Квартплата'],['net','Интернет'],['mobile','Мобильная связь'],['gym','Абонемент в зал']].map(([k,l])=>`<label>${l}${wzField(`exp.${k}`,wz.exp[k],{n:true,ph:'0'})}</label>`).join('')}</div>
+    <label class="fld" style="margin-top:14px">Доход семьи на руки, ₽ в месяц (необязательно)${wzField('income',wz.income,{n:true,ph:'не указывать'})}</label>`;
+  if(st===4)body=`<h2>Всё готово</h2><p class="hint">Проверьте и нажмите «Готово». Нормы и цели можно поменять в любой момент во вкладке «Питание».</p>
+    <div class="cards">${wz.people.filter(o=>o.name.trim()).map(o=>{const b=calcBase(o);return `<article class="card"><h3>${esc(o.name.trim())}</h3><p class="hint" style="margin:6px 0 0">${goalName(o.goal)}${num(o.tw)?`, цель ${fmt(num(o.tw),1)} кг`:''}</p><p class="mo">${b.k?`Базовая норма ${fmt(b.k)} ккал · Б ${b.p} · Ж ${b.f} · У ${b.c}`:'Норму задайте позже'}</p></article>`}).join('')}
+    ${wz.pets.filter(o=>o.name.trim()).map(o=>`<article class="card"><h3>${esc(o.name.trim())}</h3><p class="hint" style="margin:6px 0 0">${o.species==='dog'?'Собака':'Кошка'}${num(o.weight)?`, ${fmt(num(o.weight),1)} кг`:''}</p></article>`).join('')}</div>`;
+  const nav=st>0?`<div class="row wznav">${st>0?'<button data-act="wzBack">Назад</button>':''}${st<4?'<button class="pri" data-act="wzNext">Дальше</button>':'<button class="pri" data-act="wzFinish">Готово</button>'}</div>`:'';
+  return `<section class="wizard">${bar}${body}${wz.err?`<p class="err">${esc(wz.err)}</p>`:''}${nav}</section>`;
+}
+function wzFinishNow(){
+  const people=wz.people.filter(o=>o.name.trim()),pets=wz.pets.filter(o=>o.name.trim()),td=today();
+  for(const o of people){const id=uid('m');S.members.list.push({id,kind:'human',name:o.name.trim().slice(0,40),sex:o.sex,age:num(o.age)||'',height:num(o.height)||'',weight:num(o.weight)||'',act:num(o.act)||1.375,goal:o.goal,tw:num(o.tw)||'',base:calcBase(o),checkFreq:'week'});
+    if(num(o.weight))(S.checkins.by[id]=[]).push({date:td,weight:num(o.weight)})}
+  for(const o of pets)S.members.list.push({id:uid('m'),kind:'cat',species:o.species,name:o.name.trim().slice(0,40),weight:num(o.weight)||'',factor:num(o.factor)||(o.species==='dog'?1.6:1.2),feeds:[{pid:o.species==='dog'?'':'p_dry',share:100}]});
+  const E=S.expenses.list,setE=(name,v)=>{const e=E.find(x=>x.name===name);if(e)e.amount=num(v)};
+  setE('Квартплата',wz.exp.rent);setE('Интернет',wz.exp.net);setE('Мобильная связь',wz.exp.mobile);
+  if(num(wz.exp.gym))E.push({id:uid('e'),sec:'fixed',name:'Абонемент в зал',amount:num(wz.exp.gym),every:1});
+  if(pets.length){if(pets.some(o=>o.species!=='dog'))E.push({id:uid('e'),sec:'pets',name:'Наполнитель',amount:0,every:1});E.push({id:uid('e'),sec:'pets',name:'Ветеринар и прививки',amount:0,every:12})}
+  if(num(wz.income))S.settings.income=num(wz.income);
+  S.settings.onboarded=true;for(const n of DOCS)commit(n);
+  curM=null;ptab='goal';location.hash='celi';
+}
+
+/* ---------- отрисовка ---------- */
+function applyFilter(){const t=normq(q);for(const r of view.querySelectorAll('.prow[data-name]'))r.hidden=!!t&&!r.dataset.name.includes(t);let any=false;for(const d of view.querySelectorAll('details.pgroup')){const vis=[...d.querySelectorAll('.prow')].some(r=>!r.hidden);d.hidden=!!t&&!vis;if(vis)any=true;if(t&&vis)d.open=true}for(const h of view.querySelectorAll('.ghead'))h.hidden=!!t;const nr=view.querySelector('.nores');if(nr)nr.hidden=!(t&&!any)}
+function render(){
+  const r=route();
+  const ln=k=>`<a href="#${k}"${k===r?' aria-current="page"':''}>${ROUTES[k][0]}</a>`;
+  if(SET_R.includes(r))lastSet=r;
+  nav.innerHTML=MAIN_R.map(ln).join('')+`<a class="navgear" aria-label="Настройки" href="#${lastSet}"${SET_R.includes(r)?' aria-current="page"':''}>${GEAR}<span>Настройки</span></a>`;
+  if(mode==='loading'){view.innerHTML=note?`<p class="note">${esc(note)}</p>`:'<p class="hint">Загружаю данные…</p>';return}
+  const nm=S.members.list.map(m=>m.name).filter(Boolean);document.getElementById('who').textContent=nm.length?(nm.length>1?nm.slice(0,-1).join(', ')+' и '+nm[nm.length-1]:nm[0]):'Планнер расходов и питания';
+  if(needWizard()){nav.innerHTML='';view.innerHTML=vWizard();return}
+  const R=calc();
+  const sub=SET_R.includes(r)?`<div class="setnav"><p class="setlbl">Настройки — заполняются один раз, меняются по необходимости</p><div class="seg" role="tablist">${SET_R.map(k=>`<a role="tab" href="#${k}" aria-selected="${k===r}"${k===r?' aria-current="page"':''}>${ROUTES[k][0]}</a>`).join('')}</div></div>`:'';
+  view.innerHTML=(note?`<p class="note">${esc(note)}</p>`:'')+(readonly?'<p class="note">Только просмотр: у вас нет права вносить изменения на этой странице.</p>':'')+sub+ROUTES[r][1](R);
+  applyFilter();
+  const sp=view.querySelector('.strip');if(sp)sp.scrollLeft=sp.scrollWidth;
+  if(focusAfter){const fa=CSS.escape(focusAfter),el=view.querySelector(`[data-path="${fa}"],[data-combo="${fa}"]`);focusAfter=null;if(el){el.focus();if(el.dataset.t==='n')try{el.select()}catch(_){}}}
+}
+let pdown=false,need=false,deferred=false;
+function renderKeepFocus(){
+  deferred=false;const a=document.activeElement,key=a&&view.contains(a)?a.dataset.path||(a.dataset.wz?'wz:'+a.dataset.wz:null)||(a.id==='q'?'#q':null):null,fa=focusAfter,y=window.scrollY;
+  render();
+  if(!fa&&key){const el=key==='#q'?document.getElementById('q'):key.startsWith('wz:')?view.querySelector(`[data-wz="${CSS.escape(key.slice(3))}"]`):view.querySelector(`[data-path="${CSS.escape(key)}"]`);if(el)el.focus({preventScroll:true})}
+  window.scrollTo(0,y);
+}
+function flushR(){if(need&&!pdown){need=false;renderKeepFocus()}}
+function localRender(){need=true;if(!pdown)setTimeout(flushR,0)}
+const editing=()=>{const a=document.activeElement;return a&&view.contains(a)&&/^(INPUT|SELECT)$/.test(a.tagName)&&a.id!=='q'};
+function remoteRender(){if(editing()){deferred=true;return}localRender()}
+document.addEventListener('pointerdown',()=>{pdown=true},true);
+for(const ev of ['pointerup','pointercancel'])document.addEventListener(ev,()=>{pdown=false;setTimeout(flushR,0)},true);
+view.addEventListener('focusout',()=>setTimeout(()=>{if(deferred&&!editing())localRender()},0));
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+
+/* ---------- сохранение ---------- */
+const timers={},busy={},remote={};
+function status(t){stEl.textContent=t}
+function commit(n){
+  if(mode==='local'){try{localStorage.setItem(LS_KEY,JSON.stringify(S))}catch(e){}return}
+  if(mode!=='db')return;
+  clearTimeout(timers[n]);timers[n]=setTimeout(()=>{timers[n]=null;flush(n)},450);status('Сохраняю…');
+}
+async function flush(n){
+  if(busy[n]){busy[n]='again';return}
+  busy[n]=true;
+  try{if(n.startsWith('day:')){const ds=n.slice(4);await db.doc('rationDays/'+ds).set({...clone(S.days[ds]||{by:{}}),date:ds})}else await db.doc('planner/'+n).set(clone(S[n]))}
+  catch(err){
+    if(err&&err.code==='invalid_argument'){readonly=true;status('Только просмотр');localRender()}
+    else if(err&&err.code==='unavailable'){busy[n]=false;setTimeout(()=>flush(n),800+Math.random()*800);return}
+    else{status('Ошибка сохранения');busy[n]=false;return}
+  }
+  const again=busy[n]==='again';busy[n]=false;
+  if(again)flush(n);
+  else if(!readonly&&!Object.keys(busy).some(k=>busy[k])&&!Object.keys(timers).some(k=>timers[k]))status('Сохранено');
+}
+
+/* ---------- действия ---------- */
+function ensureDay(date){return S.days[date]||(S.days[date]={date,by:{}})}
+function mealArr(date,mid,mk){const dd=ensureDay(date),o=dd.by[mid]||(dd.by[mid]={});return o[mk]||(o[mk]=[])}
+function setPersonDay(date,mid,obj){ensureDay(date).by[mid]=obj;commitDay(date)}
+const commitDay=date=>commit('day:'+date);
+const acts={
+  addHuman(){S.members.list.push({id:uid('m'),kind:'human',name:'Новый человек',goal:'keep',sex:'f',act:1.375,base:{}});commit('members')},
+  addCat(){S.members.list.push({id:uid('m'),kind:'cat',species:'cat',name:'Новый питомец',factor:1.2,feeds:[]});commit('members')},
+  delMember(d){const m=S.members.list.splice(d.i,1)[0];commit('members');if(m&&S.rations.by[m.id]){delete S.rations.by[m.id];commit('rations')}},
+  goal(d){S.members.list[d.i].goal=d.g;commit('members')},
+  mifflin(d){const m=S.members.list[d.i],w=num(m.weight),h=num(m.height),a=num(m.age);if(!(w&&h&&a))return;
+    const k=Math.round((10*w+6.25*h-5*a+(m.sex==='m'?5:-161))*(num(m.act)||1.375)/10)*10,p=Math.round(1.6*w),f=Math.round(0.9*w);
+    m.base={k,p,f,c:Math.max(0,Math.round((k-4*p-9*f)/4))};commit('members')},
+  addFeed(d){const m=S.members.list[d.i];m.feeds=m.feeds||[];m.feeds.push({pid:'',share:m.feeds.length?0:100});commit('members')},
+  delFeed(d){S.members.list[d.i].feeds.splice(d.j,1);commit('members')},
+  addProduct(d){const ALL=allGroups(),g=d&&ALL.includes(d.g)?d.g:null,c=g?isPetGroup(g):pf==='cats',nid=uid('p'),grp=g||(c?CGROUPS[0]:'Прочее');editP=nid;closedG.delete(grp);S.products.list.push({id:nid,name:'',who:c?'cats':'people',group:grp,k:0,p:0,f:0,c:0,price:0,pack:0,...(grp==='Яйца'?{cat:'С1',count:10,k:157,p:12.7,f:11.5,c:0.7}:{})});q='';commit('products');focusAfter=`products.list.${S.products.list.length-1}.name`},
+  delProduct(d){const p=S.products.list.splice(d.i,1)[0];commit('products');if(!p)return;
+    let ch=false;for(const k in S.rations.by){const a=S.rations.by[k],b=a.filter(r=>r.pid!==p.id);if(b.length!==a.length){S.rations.by[k]=b;ch=true}}if(ch)commit('rations');
+    for(const ds in S.days){let dc=false;for(const mid in S.days[ds].by){const o=S.days[ds].by[mid];for(const k in o){const b=o[k].filter(r=>r.pid!==p.id);if(b.length!==o[k].length){o[k]=b;dc=true}}}if(dc)commitDay(ds)}
+    let cm=false;for(const m of S.members.list)if(m.feeds){const b=m.feeds.filter(f=>f.pid!==p.id);if(b.length!==m.feeds.length){m.feeds=b;cm=true}}if(cm)commit('members')},
+  pf(d){pf=d.v},
+  grpOpen(){grpForm.open=true;grpForm.err='';grpForm.pets=pf==='cats';focusAfter=null;setTimeout(()=>{const el=document.getElementById('gfName');if(el)el.focus()},0)},
+  grpClose(){grpForm.open=false;grpForm.name='';grpForm.err=''},
+  grpPets(d){const el=document.getElementById('gfName');if(el)grpForm.name=el.value;grpForm.pets=d.v==='1'},
+  grpCreate(){const el=document.getElementById('gfName'),name=(el?el.value:grpForm.name).replace(/\s+/g,' ').trim().slice(0,40);grpForm.name=name;
+    if(!name){grpForm.err='Впишите название группы.';return}
+    if(allGroups().some(g=>normq(g)===normq(name))){grpForm.err=`Группа «${name}» уже есть.`;return}
+    (S.products.groups=S.products.groups||[]).push({id:uid('g'),name,pets:grpForm.pets});commit('products');closedG.delete(name);seenG.add(name);
+    flash=`Группа «${name}» создана ${grpForm.pets?'для питомцев':'для людей'}. Добавьте в неё продукты кнопкой «+ продукт».`;grpForm.open=false;grpForm.name='';grpForm.err='';
+    if(pf!=='all'&&(pf==='cats')!==grpForm.pets)pf='all'},
+  delGroup(d){const g=d.g;if(!isCustom(g))return;const pets=isPetGroup(g);S.products.groups=S.products.groups.filter(x=>x.name!==g);
+    let n=0;for(const p of S.products.list)if(p.group===g){p.group=groupFix({...p,group:''})||(pets?CGROUPS[0]:'Прочее');if(!allowedGroups(p).includes(p.group))p.group=pets?CGROUPS[0]:'Прочее';p.who=whoOf(p.group);n++}
+    flash=`Группа «${g}» удалена${n?`, продукты (${n}) перенесены`:''}.`;commit('products')},
+  addEggCats(){const L=S.products.list,eggs=L.filter(p=>p.group==='Яйца'),src=eggs.find(p=>num(p.k))||{k:157,p:12.7,f:11.5,c:0.7},added=[];
+    for(const p of eggs){if(!p.cat)p.cat='С1';if(!/(СВ|С0|С1|С2|С3)/.test(p.name||''))p.name=`${(p.name||'Яйца куриные').trim()} ${p.cat}`}
+    const have=new Set(eggs.map(p=>p.cat));
+    for(const [c] of EGG_CATS)if(!have.has(c)){L.push({id:uid('p'),name:`Яйца куриные ${c}`,who:'people',group:'Яйца',cat:c,count:10,k:num(src.k),p:num(src.p),f:num(src.f),c:num(src.c),price:0,pack:0});added.push(c)}
+    closedG.delete('Яйца');flash=added.length?`Добавлены яйца категорий ${added.join(', ')}. Укажите цену и количество в упаковке.`:'';commit('products')},
+  eggN(d){const p=S.products.list[d.i];if(p){p.count=+d.c;commit('products')}},
+  editP(d){editP=editP===d.id?null:d.id;flash=''},
+  selM(d){curM=d.id},
+  ptab(d){ptab=d.v},
+  wzNext(){if(wz.step===1&&!wz.people.some(o=>String(o.name).trim())){wz.err='Впишите имя хотя бы одного человека.';return}wz.err='';wz.step=Math.min(4,wz.step+1);window.scrollTo(0,0)},
+  wzBack(){wz.err='';wz.step=Math.max(0,wz.step-1)},
+  wzSkip(){S.settings.onboarded=true;commit('settings');location.hash='semya'},
+  wzAdd(d){if(d.k==='people')wz.people.push(newPerson());else wz.pets.push({name:'',species:'cat',weight:'',factor:1.2})},
+  wzDel(d){wz[d.k].splice(d.i,1)},
+  wzSet(d){const ks=d.k.split('.');let o=wz;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=d.v},
+  wzFinish(){wzFinishNow()},
+  exportData(){const blob=new Blob([JSON.stringify({app:'family-budget',v:1,at:new Date().toISOString(),data:{...Object.fromEntries(DOCS.map(n=>[n,S[n]])),days:S.days}},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`budget-backup-${today()}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);flash='Резервная копия сохранена в загрузки.'},
+  importData(){document.getElementById('impFile').click()},
+  resetAll(){try{localStorage.removeItem(LS_KEY)}catch(e){}const b=starter();for(const n of DOCS)S[n]=norm(n,b[n]);S.days={};wz.step=0;wz.people=[newPerson()];wz.pets=[];commit('settings');location.hash='obzor'},
+  goPtab(d){curM=d.id;ptab=d.v;if(ptab==='day'||ptab==='week')curDate=today(),watchDay();location.hash='pitanie'},
+  setGoalKeep(d){const m=S.members.list.find(x=>x.id===d.id);if(m){m.goal='keep';commit('members');flash=`${m.name}: цель — удержание.`}},
+  goPit(d){curM=d.id;ptab='goal';location.hash='pitanie'},
+  weekShift(d){curDate=addDays(curDate,7*(+d.n||0));watchDay()},
+  weekNow(){curDate=today();watchDay()},
+  weekDay(d){if(isDate(d.d)){curDate=d.d;ptab='day';watchDay()}},
+  saveCheck(){const m=S.members.list.find(x=>x.id===curM);if(!m)return;const ds=(document.getElementById('ck_date')||{}).value;if(!isDate(ds)){flash='Укажите дату замера.';return}
+    const e={date:ds};let any=false;for(const [k] of MEAS){const v=num((document.getElementById('ck_'+k)||{}).value);if(v>0){e[k]=Math.round(v*10)/10;any=true}}
+    if(!any){flash='Впишите хотя бы вес или один обхват.';return}
+    const by=S.checkins.by,L=(by[m.id]=(by[m.id]||[]).filter(x=>x.date!==ds));L.push(e);L.sort((a,b)=>a.date<b.date?-1:1);commit('checkins');
+    if(e.weight&&ds>=L.filter(x=>num(x.weight)>0).map(x=>x.date).sort().pop()){m.weight=e.weight;commit('members')}
+    flash=`Замер на ${shortD(ds)} сохранён.`},
+  delCheck(d){const L=S.checkins.by[curM]||[];S.checkins.by[curM]=L.filter(x=>x.date!==d.d);commit('checkins')},
+  applyAdj(d){const m=S.members.list.find(x=>x.id===d.id);if(!m)return;m.adj=Math.max(-25,Math.min(25,num(m.adj)+(+d.v||0)));commit('members');flash=`Поправка калорий для ${m.name}: ${sg(m.adj)}%. Новая норма: ${fmt((target(m)||{}).k||0)} ккал.`},
+  resetAdj(d){const m=S.members.list[d.i];if(m){m.adj=0;commit('members')}},
+  addRow(d){const a=mealArr(curDate,curM,d.m);a.push({pid:'',g:100});commitDay(curDate);focusAfter=`days.${curDate}.by.${curM}.${d.m}.${a.length-1}.pid`;flash=''},
+  delRow(d){mealArr(curDate,curM,d.m).splice(d.i,1);commitDay(curDate)},
+  fit(){const x=calc().people.find(o=>o.m.id===curM);if(!x||!x.t||!x.tot.k)return;const f=x.t.k/x.tot.k,o=S.days[curDate].by[curM],P=Object.fromEntries(S.products.list.map(p=>[p.id,p]));for(const k in o)for(const r of o[k]){const p=P[r.pid];if(isPcs(p)){r.n=Math.max(1,Math.round(pcsOf(r,p)*f))}else r.g=Math.max(5,Math.round(num(r.g)*f/5)*5)}commitDay(curDate)},
+  copy(d){setPersonDay(curDate,curM,clone((S.days[curDate]&&S.days[curDate].by[d.id])||{}))},
+  repeat(d){if(isDate(d.d))setPersonDay(curDate,curM,clone((S.days[d.d]&&S.days[d.d].by[curM])||{}))},
+  clearDay(){setPersonDay(curDate,curM,{})},
+  dayShift(d){curDate=addDays(curDate,+d.n||0);watchDay()},
+  dayToday(){curDate=today();watchDay()},
+  dayGo(d){if(isDate(d.d)){curDate=d.d;watchDay()}},
+  addExp(d){S.expenses.list.push({id:uid('e'),sec:d.sec,name:'',amount:0,every:1});commit('expenses');focusAfter=`expenses.list.${S.expenses.list.length-1}.name`},
+  delExp(d){S.expenses.list.splice(d.i,1);commit('expenses')},
+  fixGrp(d){const pr=S.products.list[d.i];if(!pr)return;pr.group=groupFix(pr);pr.who=whoOf(pr.group);flash=`«${pr.name||'Продукт'}» перенесён в группу «${pr.group}».`;commit('products')},
+  fixAllGrp(){let n=0;for(const pr of S.products.list)if(!groupOk(pr)){pr.group=groupFix(pr);pr.who=whoOf(pr.group);n++}if(n){flash=`Исправлено групп: ${n}.`;commit('products')}},
+  scanOpen(){scan.open=true;scan.ok=''},
+  scanClose(){if(scan.ctl)scan.ctl.abort();scanReset(true)},
+  scanClear(){scanReset(false)},
+  scanReset(){scanReset(false)},
+  scanStop(){if(scan.ctl)scan.ctl.abort();scan.busy=false;scan.ctl=null},
+  scanRun(){scanRun()},
+  scanSave(){const r=scan.result;if(!r||!r.name)return;if(!groupOk(r))r.group=groupFix(r);const who=whoOf(r.group);
+    const L=S.products.list,t=r.target&&L.find(p=>p.id===r.target);let i;
+    if(t){i=L.indexOf(t);Object.assign(t,{name:r.name||t.name,group:r.group,who});if(r.group==='Яйца'){if(r.cat)t.cat=r.cat;if(num(r.count))t.count=num(r.count)}for(const f of ['k','p','f','c','pack','price'])if(num(r[f])>0)t[f]=num(r[f]);if(r.code)t.code=r.code;scan.ok=`Обновлено: ${t.name}`}
+    else{L.push({id:uid('p'),name:r.name,who,group:r.group,k:num(r.k),p:num(r.p),f:num(r.f),c:num(r.c),price:num(r.price),pack:num(r.pack),code:r.code,...(r.group==='Яйца'?{cat:r.cat||'С1',count:num(r.count)||10,packW:num(r.pack)||0}:{})});i=L.length-1;scan.ok=`Добавлено в справочник: ${r.name}`+(num(r.price)?'':'. Укажите цену — поле выделено.')}
+    commit('products');scanReset(true);q='';pf='all';editP=L[i].id;if(!num(L[i].price))focusAfter=`products.list.${i}.price`}
+};
+function setPath(path,val){
+  const ks=path.split('.');let o=S;
+  for(let i=0;i<ks.length-1;i++){const k=ks[i];if(o[k]==null||typeof o[k]!=='object')o[k]=/^\d+$/.test(ks[i+1])?[]:{};o=o[k]}
+  o[ks[ks.length-1]]=val;commit(ks[0]==='days'?'day:'+ks[1]:ks[0]);
+}
+view.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset&&el.dataset.sp&&scan.result){const f=el.dataset.sp,r=scan.result;
+    if(f==='target'){r.target=el.value;const m=S.products.list.find(p=>p.id===el.value);if(m)fillFrom(r,m)}
+    else r[f]=['k','p','f','c','pack','price','count'].includes(f)?num(el.value):el.value.trim().slice(0,120);
+    if(f!=='target'&&!groupOk(r))r.group=groupFix(r);
+    localRender();return}
+  if(el.dataset&&el.dataset.wz){const ks=el.dataset.wz.split('.');let o=wz;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks[ks.length-1]]=el.dataset.t==='n'?(el.value===''?'':num(el.value)):el.value;if(ks[ks.length-1]==='species'){o.factor=o.species==='dog'?1.6:1.2}wz.err='';localRender();return}
+  if((el.id==='dpick'||el.id==='dhist')&&isDate(el.value)){curDate=el.value;watchDay();localRender();return}
+  const p=el.dataset&&el.dataset.path;if(!p||readonly||mode==='loading')return;
+  let v=el.dataset.t==='n'?num(el.value):el.value;if(el.tagName==='INPUT'&&el.dataset.t!=='n')v=v.trim().slice(0,120);
+  const pm=/^products\.list\.(\d+)\.(\w+)$/.exec(p),pr=pm&&S.products.list[+pm[1]];
+  if(pr&&pm[2]==='group'&&!allowedGroups(pr).includes(v)){flash=`«${pr.name||'Продукт'}» нельзя отнести к «${v}»: ${whyBad({...pr,group:v})}.`;localRender();return}
+  setPath(p,v);flash='';
+  if(pr){
+    if(pm[2]==='cat'&&/^Яйца куриные (СВ|С0|С1|С2|С3)$/.test(pr.name||''))pr.name=`Яйца куриные ${v}`;
+    if(pm[2]==='name'&&(!groupOk(pr)||(pr.group==='Прочее'&&guessGroup(pr.name)))){const g=groupFix(pr);flash=`«${pr.name}» перенесён в группу «${g}».`;pr.group=g}
+    pr.who=whoOf(pr.group);commit('products');
+  }
+  localRender();
+});
+view.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;if(k.startsWith('g-')){if(!q.trim())e.target.open?closedG.delete(k.slice(2)):closedG.add(k.slice(2))}else e.target.open?openD.add(k):openD.delete(k)},true);
+view.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gfName'){e.preventDefault();acts.grpCreate();localRender();return}if(e.key==='Enter'&&e.target.tagName==='INPUT'&&e.target.id!=='q'&&!e.target.classList.contains('cbi'))e.target.blur()});
+view.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;applyFilter()}});
+view.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
+  if(b.dataset.arm&&!b.dataset.armed){const t=b.textContent;b.dataset.armed='1';b.textContent=b.dataset.arm;b.classList.add('armed');setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=t;b.classList.remove('armed')}},3000);return}
+  const d={...b.dataset};if(d.i!=null)d.i=+d.i;if(d.j!=null)d.j=+d.j;
+  if(readonly&&!['pf','wzNext','wzBack','wzAdd','wzDel','wzSet','selM','dayShift','dayToday','dayGo','ptab','goPit','goPtab','weekShift','weekNow','weekDay'].includes(d.act))return;
+  if(acts[d.act]){acts[d.act](d);localRender()}
+});
+
+/* ---------- дни рациона ---------- */
+function applyDay(snap){
+  const ds=snap.id,n='day:'+ds;if(!isDate(ds)||snap.metadata.hasPendingWrites||busy[n]||timers[n])return false;
+  const j=JSON.stringify(snap.exists?snap.data():null);if(j===remote[n])return false;remote[n]=j;
+  if(snap.exists)S.days[ds]=normDay(snap.data(),ds);else delete S.days[ds];return true;
+}
+function watchDays(){
+  db.collection('rationDays').orderBy('date','desc').limit(400).onSnapshot(qs=>{
+    let ch=false;for(const c of qs.docChanges()){if(c.type==='removed'){const ds=c.doc.id;if(ds!==curDate&&!busy['day:'+ds]&&!timers['day:'+ds]){delete S.days[ds];delete remote['day:'+ds];ch=true}}else if(applyDay(c.doc))ch=true}
+    if(ch&&mode!=='loading')remoteRender();
+  },()=>{});
+  watchDay();
+}
+function watchDay(){
+  if(mode!=='db'||!db)return;
+  if(dayUnsub){dayUnsub();dayUnsub=null}
+  const ds=curDate;dayUnsub=db.doc('rationDays/'+ds).onSnapshot(sn=>{if(applyDay(sn)&&mode!=='loading')remoteRender()},()=>{});
+}
+
+/* ---------- запуск ---------- */
+const STANDALONE=typeof claude==='undefined'||!claude.use;
+function startLocal(msg){
+  mode='local';let saved=null;try{saved=JSON.parse(localStorage.getItem(LS_KEY)||'null')}catch(e){}
+  const base=saved||starter();for(const n of DOCS)S[n]=norm(n,base[n]);
+  S.days={};if(base.days&&typeof base.days==='object')for(const ds in base.days)if(isDate(ds))S.days[ds]=normDay(base.days[ds],ds);
+  note=STANDALONE?'':msg;status(STANDALONE?'Данные в этом браузере':'Только на этом устройстве');render();
+}
+render();
+(async()=>{
+  if(typeof claude==='undefined'||!claude.use)return;
+  try{const sm=await claude.use('sample');if(!sm)return;const lim=await sm.limits().catch(()=>null);
+    if(lim&&lim.images){sampleFn=sm;maxImg=Math.max(1,Math.min(lim.images.maxCount||3,4));if(mode!=='loading')remoteRender()}}catch(e){}
+})();
+(async()=>{
+  if(typeof claude==='undefined'||!claude.use){startLocal('Общая база недоступна в этом просмотре — данные сохраняются только в этом браузере.');return}
+  let d=null;try{d=await claude.use('db')}catch(e){}
+  if(!d){startLocal('Общая база недоступна (возможно, вы не вошли в аккаунт) — данные сохраняются только в этом браузере.');return}
+  db=d;
+  try{const u=await claude.use('user');if(u&&u.can){const c=await u.can('data.write');if(c===false)readonly=true}}catch(e){}
+  const got={};
+  const timer=setTimeout(()=>{if(mode==='loading'){mode='db';note='Данные пока не загрузились — проверьте подключение. Изменения сохранятся, когда связь появится.';render();watchDays()}},10000);
+  for(const n of DOCS){
+    db.doc('planner/'+n).onSnapshot(s=>{
+      const j=JSON.stringify(s.exists?s.data():null);
+      if(!s.metadata.hasPendingWrites&&!busy[n]&&!timers[n]&&j!==remote[n]){remote[n]=j;S[n]=norm(n,s.exists?s.data():null);if(mode!=='loading')remoteRender()}
+      if(!got[n]){got[n]=true;if(mode==='loading'&&DOCS.every(k=>got[k])){clearTimeout(timer);mode='db';status(readonly?'Только просмотр':'Синхронизировано');render();watchDays()}}
+    },err=>{if(mode==='loading'){clearTimeout(timer);mode='db';render()}note='Связь с общей базой прервалась. Обновите страницу, чтобы продолжить.';status('Нет связи');localRender()});
+  }
+})();
+}
+</script>
+</body>
+</html>
