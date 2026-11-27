@@ -85,7 +85,7 @@ button.armed{background:var(--tomato)!important;color:#fff!important;font-size:1
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .col{display:grid;gap:8px;margin-top:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.cards.ex{grid-template-columns:repeat(auto-fill,minmax(min(100%,540px),1fr))}
+.cards.ex{grid-template-columns:repeat(auto-fill,minmax(min(100%,640px),1fr))}
 .card{background:var(--card);border-radius:18px;padding:18px}
 .head{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .head .nm{font-weight:700;font-size:18px}
@@ -144,6 +144,7 @@ h3.sub{margin:22px 0 10px;font-size:18px}
 .wbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ok)}.wbar i.lo{background:var(--lemon)}.wbar i.hi{background:var(--tomato)}
 .wbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.6}
 .ckform .head select{width:auto;max-width:220px}
+.ckform .mmode{margin-top:10px;max-width:360px}.ckform .mmode button{flex:1 1 0}.ckform .g4+.g4{margin-top:8px}
 .cks{font-size:14px}.cks td,.cks th{padding:6px 6px;white-space:nowrap}.cks small{font-size:12px}.cks .up{color:var(--tomato)}.cks .down{color:var(--ok)}
 .wchart{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:180px auto;gap:6px 10px;background:var(--card);border-radius:14px;padding:14px 16px}
 .wy{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--mute)}
@@ -261,16 +262,33 @@ label.btn:focus-visible{outline:3px solid var(--lemon);outline-offset:1px}
 .prod.cm td:nth-child(7),.prod.cm td:nth-child(8){grid-column:span 6;order:3}
 .prod.cm td:nth-child(n+9):nth-child(-n+11){grid-column:span 4;order:4;font-size:14px}
 .rat.cm td:nth-child(2){grid-column:span 6;order:1}
-.rat.cm td:nth-child(7){grid-column:span 6;order:2;align-self:end;padding-bottom:10px!important;font-weight:600}
+.rat.cm td:nth-child(7){grid-column:span 6;order:2;align-self:stretch;display:flex!important;flex-direction:column;justify-content:space-between;padding-bottom:11px!important;font-weight:600}.rat.cm td:nth-child(7)::before{font-weight:400}
 .rat.cm td:nth-child(n+3):nth-child(-n+6){grid-column:span 3;order:3}
 .rat.cm tfoot td:nth-child(7){grid-column:1/-1;order:4;padding-bottom:0!important}
-.exp.cm td:nth-child(2){grid-column:span 5;order:1}
-.exp.cm td:nth-child(3){grid-column:span 3;order:2}
-.exp.cm td:nth-child(4){grid-column:span 4;order:3;align-self:end;padding-bottom:10px!important;font-weight:600}
+.exp.cm td:nth-child(2){grid-column:span 4;order:1}
+.exp.cm td:nth-child(3){grid-column:span 4;order:2}
+.exp.cm td:nth-child(4){grid-column:span 4;order:3;align-self:stretch;display:flex!important;flex-direction:column;justify-content:space-between;padding-bottom:11px!important;font-weight:600}.exp.cm td:nth-child(4)::before{font-weight:400}
 .feeds.cm td:nth-child(2),.feeds.cm td:nth-child(3){grid-column:span 6;order:1}
 .feeds.cm td:nth-child(3){align-self:end;padding-bottom:10px!important}
 }
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack .sm,.stack .md{width:100%}}
+
+/* выравнивание и переносы */
+.g4,.g3,.g2{align-items:end}
+.gsel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end;margin-top:12px}.gsel label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.setnav .sh{display:none}
+.fl>b{flex:0 0 auto}.fl>span{min-width:0}
+.head>h3{min-width:0}.head>.pill{flex:0 0 auto;white-space:nowrap}
+.ckform .head{flex-wrap:wrap}.ckform .head h3{white-space:nowrap}.ckform .head select{flex:1 1 170px;max-width:240px}
+.gcard{container-type:inline-size}
+.gstats b,.gstats small{white-space:nowrap}
+@container (max-width:560px){.gstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wplot{margin-inline:6px}
+@media(min-width:701px){table.exp .sm{width:58px}table.exp .md{width:92px}table.exp td.r{white-space:nowrap}}
+@media(max-width:600px){.gsel{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:440px){.setnav .lg{display:none}.setnav .sh{display:inline}.cards.ex .head h3{font-size:15px}.cards.ex .head .pill{padding:3px 8px;font-size:12px}}
+@media(max-width:350px){.seg button{padding:4px 3px;font-size:13px}.col button{white-space:normal}.gcard .head{flex-wrap:wrap}.gstats small{white-space:normal}.gsum{padding:8px 10px;gap:6px}.gsum .tag{font-size:11px}
+.exp.cm td:nth-child(4){font-size:14px}.cards.ex .head{flex-wrap:wrap}main h2{font-size:20px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.cm td:not([data-l]),.feeds td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header>
@@ -301,7 +319,7 @@ const ACT=[[1.2,'Минимальная, сидячая работа'],[1.375,'�
 const DOGF=[[1,'Снижение веса (по назначению врача)'],[1.4,'Склонна к полноте, малоактивна'],[1.6,'Кастрирован / стерилизована'],[1.8,'Не кастрирован, активный']];
 const petF=m=>m.species==='dog'?DOGF:CATF;
 const CATF=[[0.8,'Снижение веса (по назначению врача)'],[1,'Склонен к полноте, малоактивный'],[1.2,'Кастрирован / стерилизована'],[1.4,'Не кастрирован, активный']];
-const SECS=[['fixed','Обязательные платежи'],['supp','БАДы'],['tests','Анализы и здоровье'],['pets','Питомцы: наполнитель, ветеринар'],['other','Прочее']];
+const SECS=[['fixed','Обязательные платежи'],['supp','БАДы'],['tests','Анализы и здоровье'],['pets','Уход за питомцами'],['other','Прочее']];
 const PGROUPS=['Мясо и птица','Рыба','Яйца','Молочное','Крупы и хлеб','Бобовые','Овощи','Фрукты и ягоды','Орехи и масла','Напитки','Прочее'];
 const CGROUPS=['Сухой корм','Влажный корм','Лакомства'];
 const COLORS={people:'#2f8a57',cats:'#9cc25e',fixed:'#3a5f96',supp:'#f2b631',tests:'#e2492f',pets:'#b98a4e',other:'#8a8f98',reserve:'#c9bfa8',save:'#16402c'};
@@ -320,6 +338,8 @@ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
 const addDays=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return dstr(new Date(y,m-1,d+n))};
 const WD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const dparts=s=>{const [y,m,d]=s.split('-').map(Number);return {y,m,d,w:new Date(y,m-1,d).getDay()}};
+const MON_S=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const dshort=s=>{const t=dparts(s);return `${t.d} ${MON_S[t.m-1]}${t.y!==new Date().getFullYear()?' '+t.y:''}`};
 const dlabel=s=>{const t=dparts(s);return `${WD[t.w]}, ${t.d} ${MON[t.m-1]}${t.y!==new Date().getFullYear()?' '+t.y:''}`+(s===today()?' · сегодня':'')};
 const EGG_CATS=[['СВ','СВ — высшая, от 75 г',77],['С0','С0 — отборная, 65–74,9 г',70],['С1','С1 — первая, 55–64,9 г',60],['С2','С2 — вторая, 45–54,9 г',50],['С3','С3 — третья, 35–44,9 г',40]];
 const EDIBLE=0.88;
@@ -365,18 +385,24 @@ function dayTotals(ds,mid,P){const mm=S.days[ds]&&S.days[ds].by[mid];if(!mm)retu
   return items.reduce((a,r)=>{const p=P[r.pid];if(!p)return a;const g=gOf(r,p);a.k+=g/100*num(p.k);a.p+=g/100*num(p.p);a.f+=g/100*num(p.f);a.c+=g/100*num(p.c);a.cost+=g/100*per100x(p);return a},{k:0,p:0,f:0,c:0,cost:0})}
 const weekStart=ds=>addDays(ds,-((dparts(ds).w+6)%7));
 const dBetween=(a,b)=>{const A=dparts(a),B=dparts(b);return Math.round((new Date(B.y,B.m-1,B.d)-new Date(A.y,A.m-1,A.d))/864e5)};
-const MEAS=[['weight','Вес','кг'],['waist','Талия','см'],['hips','Бёдра','см'],['chest','Грудь','см'],['arm','Рука','см'],['thigh','Бедро','см']];
+const MEAS=[['weight','Вес','кг'],['waist','Талия','см'],['hips','Бёдра','см'],['chest','Грудь','см'],['armR','Рука П','см'],['armL','Рука Л','см'],['thighR','Бедро П','см'],['thighL','Бедро Л','см']];
+// старые замеры без разделения на правую и левую сторону: показываются в истории, в новых замерах не вносятся
+const MEAS_OLD=[['arm','Рука','см'],['thigh','Бедро','см']];
+const MEAS_LEG={armR:'arm',armL:'arm',thighR:'thigh',thighL:'thigh'};
+const wOnly=m=>!!m&&m.measMode==='weight';
+const measKeys=m=>wOnly(m)?MEAS.slice(0,1):MEAS;
+const MEAS_MODES=[['full','Вес и обхваты'],['weight','Только вес']];
 const checks=m=>(S.checkins.by[m.id]||[]).filter(e=>isDate(e.date)).slice().sort((a,b)=>a.date<b.date?-1:1);
 const freqDays=m=>m.checkFreq==='month'?30:7;
-function nextDue(m){const L=checks(m);return L.length?addDays(L[L.length-1].date,freqDays(m)):null}
+function nextDue(m){const L=checks(m).filter(e=>!wOnly(m)||num(e.weight)>0);return L.length?addDays(L[L.length-1].date,freqDays(m)):null}
 const shortD=ds=>dlabel(ds).split(' · ')[0];
 const sg=(v,d=0)=>{const r=+(+v||0).toFixed(d);return r>0?'+'+fmt(r,d):r<0?'−'+fmt(-r,d):'0'};
 function checkAnalysis(m){
   const L=checks(m).filter(e=>num(e.weight)>0),t=target(m);
-  if(L.length<2)return {state:'need',text:L.length?'Нужен ещё один замер веса, чтобы увидеть динамику.':'Внесите первый замер веса и обхватов — по ним появятся выводы.'};
+  if(L.length<2)return {state:'need',text:L.length?'Нужен ещё один замер веса, чтобы увидеть динамику.':wOnly(m)?'Внесите первый замер веса — по нему появятся выводы.':'Внесите первый замер веса и обхватов — по ним появятся выводы.'};
   const last=L[L.length-1],ref=[...L].reverse().find(e=>dBetween(e.date,last.date)>=13)||L[0],days=dBetween(ref.date,last.date);
   if(days<6)return {state:'short',text:'Между замерами меньше недели. Вес колеблется день ото дня — сравнивать лучше через 7 дней и больше.'};
-  const dw=num(last.weight)-num(ref.weight),rate=dw/num(ref.weight)*100/days*7,dwaist=num(last.waist)&&num(ref.waist)?num(last.waist)-num(ref.waist):null;
+  const dw=num(last.weight)-num(ref.weight),rate=dw/num(ref.weight)*100/days*7,dwaist=!wOnly(m)&&num(last.waist)&&num(ref.waist)?num(last.waist)-num(ref.waist):null;
   const P=Object.fromEntries(S.products.list.map(p=>[p.id,p]));let sum=0,n=0;for(let i=0;i<days;i++){const tt=dayTotals(addDays(ref.date,i),m.id,P);if(tt){sum+=tt.k;n++}}
   if(n<3){sum=0;n=0;for(let i=1;i<=14;i++){const tt=dayTotals(addDays(today(),-i+1),m.id,P);if(tt){sum+=tt.k;n++}}}
   const per=`С ${shortD(ref.date)}: ${sg(dw,1)} кг за ${days} дн. (${sg(rate,2)}% в неделю)`;
@@ -384,7 +410,7 @@ function checkAnalysis(m){
   const note=n<3?' Дневник почти не заполнен — вывод приблизительный, проверить соблюдение нормы нельзя.':'';
   if(t&&n>=3){const a=sum/n/t.k;if(Math.abs(a-1)>0.1)return {...base,state:'adh',text:`${per}. В среднем вы ели ${fmt(a*100)}% нормы — сначала 1–2 недели держитесь нормы, менять её пока рано.`}}
   const goal=m.goal||'keep';let adj=0,why='';
-  if(goal==='cut'){if(rate>-0.25){if(dwaist!=null&&dwaist<=-1)return {...base,state:'recomp',text:`${per}, но талия −${fmt(-dwaist,1)} см: меняется состав тела. Оставьте норму ещё на 1–2 недели.${note}`};adj=-5;why='вес почти не снижается'}else if(rate<-1){adj=5;why='вес уходит быстрее 1% в неделю — так теряются и мышцы'}}
+  if(goal==='cut'){if(rate>-0.25){if(dwaist!=null&&dwaist<=-1)return {...base,state:'recomp',text:`${per}, но талия −${fmt(-dwaist,1)} см: меняется состав тела. Оставьте норму ещё на 1–2 недели.${note}`};adj=-5;why='вес почти не снижается'+(wOnly(m)?' (обхваты не отслеживаются, поэтому уход объёмов при неизменном весе здесь не виден)':'')}else if(rate<-1){adj=5;why='вес уходит быстрее 1% в неделю — так теряются и мышцы'}}
   else if(goal==='bulk'){if(rate<0.1){adj=5;why='вес почти не растёт'}else if(rate>0.6){adj=-5;why='вес растёт слишком быстро — вероятно, за счёт жира'}}
   else{if(rate>0.25){adj=-5;why='вес растёт'}else if(rate<-0.25){adj=5;why='вес снижается'}}
   if(!adj)return {...base,state:'ok',text:`${per}. Темп соответствует цели «${goalName(goal).toLowerCase()}» — норму менять не нужно.${note}`};
@@ -448,8 +474,8 @@ function recs(R){
     else if(Math.abs(c.shareSum-100)>0.5)add('warn',`Доли корма — ${c.m.name}`,`Сумма долей ${fmt(c.shareSum)}% вместо 100%.`);
   }
   for(const x of people){const m=x.m,L=checks(m),due=nextDue(m),an=checkAnalysis(m);
-    if(!L.length)add('todo',`Замеры — ${m.name}`,'Внесите вес и обхваты: по ним приложение будет подсказывать, нужно ли менять норму. «Питание» › «Замеры».');
-    else if(due<=today())add('todo',`Пора внести замеры — ${m.name}`,`Последний замер ${shortD(L[L.length-1].date)}, отчёт ${m.checkFreq==='month'?'раз в месяц':'раз в неделю'}.`);
+    if(!L.length)add('todo',`Замеры — ${m.name}`,`Внесите ${wOnly(m)?'вес':'вес и обхваты'}: по ним приложение будет подсказывать, нужно ли менять норму. «Питание» › «Замеры».`);
+    else if(due<=today())add('todo',`${wOnly(m)?'Пора взвеситься':'Пора внести замеры'} — ${m.name}`,`Последний замер ${shortD(L[L.length-1].date)}, отчёт ${m.checkFreq==='month'?'раз в месяц':'раз в неделю'}.`);
     if(an.state==='adjust')add('info',`${m.name}: поправка калорий ${sg(an.adj)}%`,an.text+' Применить можно в «Питание» › «Замеры».');
     if(x.t&&x.t.k<kcalFloor(m))add('warn',`${m.name}: норма ниже ${kcalFloor(m)} ккал`,'Такая низкая калорийность может навредить. Пересмотрите цель или поправку в «Цель и норма».')}
   const noR=people.filter(x=>x.avgSrc==='none').map(x=>x.m.name);
@@ -599,7 +625,8 @@ function goalCard(m,i){
   <div class="seg" role="group" aria-label="Цель">${GOALS.map(([g,l])=>`<button data-act="goal" data-i="${i}" data-g="${g}" aria-pressed="${goal===g}"${dis()}>${l}</button>`).join('')}</div>
   <p class="lab">Базовая норма в день (удержание веса)</p>
   <div class="g4">${[['k','Ккал'],['p','Белки, г'],['f','Жиры, г'],['c','Углеводы, г']].map(([k,l])=>`<label>${l}${inp(`${p}.base.${k}`,num(b[k])||'',{n:true,miss:k==='k'&&!num(b.k),ph:'—'})}</label>`).join('')}</div>
-  <div class="g4" style="margin-top:12px"><label>Целевой вес, кг${inp(p+'.tw',num(m.tw)||'',{n:true,ph:'не задан'})}</label><label>Личная поправка калорий, %${inp(p+'.adj',adj||'',{n:true,ph:'0'})}</label><label>Отчёт с замерами${sel(p+'.checkFreq',m.checkFreq==='month'?'month':'week',[['week','Раз в неделю'],['month','Раз в месяц']])}</label></div>
+  <div class="g4" style="margin-top:12px"><label>Целевой вес, кг${inp(p+'.tw',num(m.tw)||'',{n:true,ph:'не задан'})}</label><label>Поправка калорий, %${inp(p+'.adj',adj||'',{n:true,ph:'0'})}</label></div>
+  <div class="gsel"><label>Отчёт с замерами${sel(p+'.checkFreq',m.checkFreq==='month'?'month':'week',[['week','Раз в неделю'],['month','Раз в месяц']])}</label><label>Что отслеживать${sel(p+'.measMode',wOnly(m)?'weight':'full',MEAS_MODES)}</label></div>
   <p class="hint" style="margin:6px 0 0">Поправку обычно меняют по итогам замеров (кнопка в «Замерах»). Она добавляется к коэффициенту цели; углеводы закрывают остаток калорий.${adj&&!readonly?` <button class="mini" data-act="resetAdj" data-i="${i}">Сбросить поправку</button>`:''}</p>
   <p class="lab">Итоговая норма — <b>${goalName(goal).toLowerCase()}</b>${adj?`, поправка ${sg(adj)}%`:''}</p>
   ${t?`<div class="tgt">${macroLine(t)}</div>${t.k<kcalFloor(m)?`<p class="err">Ниже ${kcalFloor(m)} ккал в день — слишком мало. Уменьшите дефицит или обсудите план с врачом.</p>`:''}`:'<p class="hint">Внесите базовую норму — здесь появится итог с учётом цели.</p>'}
@@ -832,7 +859,7 @@ function vPitanie(R){
   return `<section><h2>Питание</h2>${flash?`<p class="note">${esc(flash)}</p>`:''}
   <div class="seg pick" role="group" aria-label="Чьё питание">${H.map(o=>`<button data-act="selM" data-id="${esc(o.m.id)}" aria-pressed="${o.m.id===curM}">${esc(o.m.name)}</button>`).join('')}</div>
   <div class="phead"><span class="pill">${goalName(m.goal)}</span>${t?`<span class="tgt">${macroLine(t)}</span>`:'<span class="hint" style="margin:0">Норма не задана</span>'}${num(m.adj)?`<span class="pill">поправка ${sg(num(m.adj))}%</span>`:''}
-  <span class="pnext${overdue?' bad':''}">${L.length?(overdue?'Пора внести замеры':`Замеры: следующие ${esc(shortD(due))}`)+(lw?` · ${fmt(num(lw.weight),1)} кг`:''):'Замеров ещё нет'}</span></div>
+  <span class="pnext${overdue?' bad':''}">${L.length?(overdue?(wOnly(m)?'Пора взвеситься':'Пора внести замеры'):`${wOnly(m)?'Взвешивание: следующее':'Замеры: следующие'} ${esc(dshort(due))}`)+(lw?` · ${fmt(num(lw.weight),1)} кг`:''):'Замеров ещё нет'}</span></div>
   <div class="seg ptabs" role="tablist" aria-label="Разделы питания">${tabs.map(([k,l])=>`<button role="tab" data-act="ptab" data-v="${k}" aria-pressed="${ptab===k}" aria-selected="${ptab===k}">${l}${k==='check'&&overdue?' <i class="dot"></i>':''}</button>`).join('')}</div>
   ${body}</section>`;
 }
@@ -848,7 +875,7 @@ function vWeek(R,x){
   const bk=num(m.base&&m.base.k),est=bk&&n?(sum.k-bk*n)/7700:null;
   return `<div class="datebar"><button class="nav" data-act="weekShift" data-n="-1" aria-label="Предыдущая неделя">‹</button><h3 class="dl">${lbl}</h3><button class="nav" data-act="weekShift" data-n="1" aria-label="Следующая неделя">›</button>${ws!==weekStart(today())?'<button data-act="weekNow">Эта неделя</button>':''}</div>
   <div class="rgrid dayg"><div class="card wlist">${rows}<p class="hint" style="margin:10px 0 0">Черта — дневная норма. Нажмите на день, чтобы открыть его.</p></div>
-  <aside class="card"><p class="lab" style="margin-top:0">Заполнено <b>${n} из 7</b> дней · в среднем за день</p>${t&&n?meters({t},avg):`<p class="hint">${t?'Нет записей за эту неделю.':'Нет нормы.'}</p>`}
+  <aside class="card"><p class="lab" style="margin-top:0"><b>${n} из 7</b> дней · среднее за день</p>${t&&n?meters({t},avg):`<p class="hint">${t?'Нет записей за эту неделю.':'Нет нормы.'}</p>`}
   ${t?`<p class="mo">За неделю: <b>${fmt(sum.k)}</b> из ${fmt(t.k*7)} ккал</p>`:''}<p class="mo">Стоимость недели: <b>${rub(sum.cost)}</b></p>
   ${est!=null?`<p class="hint" style="margin:6px 0 0">Оценка по калориям: ${est>0?'+':''}${fmt(est,2)} кг за заполненные дни (1 кг ≈ 7700 ккал относительно базовой нормы). Сверяйте с замерами.</p>`:''}</aside></div>
   <h3 class="sub">Анализ недели</h3><ul class="recs">${an.map(r=>`<li><span class="tag ${r.lvl}">${TAG[r.lvl]}</span><div><b>${esc(r.title)}</b><p>${esc(r.text)}</p></div></li>`).join('')}</ul>`;
@@ -873,23 +900,30 @@ function weekAnalysis(x,avg,n,tots,R){
 }
 function vCheck(R,x){
   const m=x.m,mi=S.members.list.indexOf(m),L=checks(m),last=L[L.length-1],an=checkAnalysis(m);
-  const lastOf=k=>{const e=[...L].reverse().find(v=>num(v[k])>0);return e?num(e[k]):''};
+  const lastOf=k=>{const ks=MEAS_LEG[k]?[k,MEAS_LEG[k]]:[k];for(const e of [...L].reverse())for(const kk of ks)if(num(e[kk])>0)return num(e[kk]);return ''};
+  const wo=wOnly(m),has=k=>L.some(e=>num(e[k])>0);
+  const COLS=wo?MEAS.slice(0,1):[...MEAS.filter(([k])=>k==='weight'||has(k)),...MEAS_OLD.filter(([k])=>has(k)).map(([k,l,u])=>[k,l+'*',u])];
+  const fld=([k,l,u])=>`<label>${l}${u==='кг'?', кг':''}<input id="ck_${k}" inputmode="decimal" class="n" placeholder="${esc(lastOf(k)?fmt(lastOf(k),1):'—')}"></label>`;
   const W=L.filter(e=>num(e.weight)>0);
   let chart='';
   if(W.length>=2){const ws=W.map(e=>num(e.weight)),mn=Math.min(...ws),mx=Math.max(...ws),pad=Math.max(0.5,(mx-mn)*0.15),lo=mn-pad,hi=mx+pad,span=Math.max(1,dBetween(W[0].date,W[W.length-1].date));
     const pts=W.map(e=>({x:dBetween(W[0].date,e.date)/span*100,y:(1-(num(e.weight)-lo)/(hi-lo))*100,e}));
     chart=`<div class="wchart"><div class="wy"><span>${fmt(hi,1)}</span><span>${fmt(lo,1)}</span></div><div class="wplot"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p=>p.x.toFixed(2)+','+p.y.toFixed(2)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>${pts.map(p=>`<i style="left:${p.x.toFixed(2)}%;top:${p.y.toFixed(2)}%" title="${esc(shortD(p.e.date))}: ${fmt(num(p.e.weight),1)} кг"></i>`).join('')}</div><div class="wx"><span>${esc(shortD(W[0].date))}</span><span>${esc(shortD(W[W.length-1].date))}</span></div></div>`}
   const hist=[...L].reverse().map((e,j,arr)=>{const pv=arr.slice(j+1).find(v=>num(v.weight)>0),dw=num(e.weight)&&pv?num(e.weight)-num(pv.weight):null;
-    return `<tr><td class="nl"><b>${esc(shortD(e.date))}</b></td>${MEAS.map(([k])=>`<td class="r">${num(e[k])?fmt(num(e[k]),1):'—'}${k==='weight'&&dw!=null?` <small class="${dw>0?'up':'down'}">${dw>0?'+':''}${fmt(dw,1)}</small>`:''}</td>`).join('')}<td class="nl">${readonly?'':`<button class="x" data-act="delCheck" data-d="${e.date}" data-arm="Удалить?" aria-label="Удалить замер">×</button>`}</td></tr>`}).join('');
+    return `<tr><td class="nl"><b>${esc(shortD(e.date))}</b></td>${COLS.map(([k])=>`<td class="r">${num(e[k])?fmt(num(e[k]),1):'—'}${k==='weight'&&dw!=null?` <small class="${dw>0?'up':'down'}">${dw>0?'+':''}${fmt(dw,1)}</small>`:''}</td>`).join('')}<td class="nl">${readonly?'':`<button class="x" data-act="delCheck" data-d="${e.date}" data-arm="Удалить?" aria-label="Удалить замер">×</button>`}</td></tr>`}).join('');
   const TONE={need:'todo',short:'info',adh:'warn',ok:'ok',recomp:'ok',floor:'warn',adjust:'info'},TAG={todo:'Заполнить',warn:'Внимание',info:'Совет',ok:'Хорошо'};
   return `<div class="rgrid"><div>
   ${readonly?'':`<article class="card ckform"><div class="head"><h3>Новый замер</h3>${sel(`members.list.${mi}.checkFreq`,m.checkFreq==='month'?'month':'week',[['week','Отчёт раз в неделю'],['month','Отчёт раз в месяц']],{aria:'Как часто'})}</div>
-    <div class="g4"><label>Дата<input type="date" id="ck_date" value="${today()}"></label>${MEAS.map(([k,l,u])=>`<label>${l}, ${u}<input id="ck_${k}" inputmode="decimal" class="n" placeholder="${esc(lastOf(k)?fmt(lastOf(k),1):'—')}"></label>`).join('')}</div>
-    <div class="row" style="margin-top:12px"><button class="pri" data-act="saveCheck">Сохранить замер</button><span class="hint" style="margin:0">Взвешивайтесь утром натощак; обхваты — по сантиметровой ленте, в одних и тех же местах.</span></div></article>`}
+    <div class="seg mmode" role="group" aria-label="Что отслеживать">${MEAS_MODES.map(([v,l])=>`<button data-act="measMode" data-id="${esc(m.id)}" data-v="${v}" aria-pressed="${(wo?'weight':'full')===v}">${l}</button>`).join('')}</div>
+    <div class="g4"><label>Дата<input type="date" id="ck_date" value="${today()}"></label>${fld(MEAS[0])}</div>
+    ${wo?'<p class="hint" style="margin:8px 0 0">Обхваты выключены — прогресс и советы считаются только по весу. Уже внесённые обхваты сохранены; включите «Вес и обхваты», чтобы снова их видеть.</p>':`<p class="lab">Обхваты, см <span class="hint" style="margin:0;font-weight:400">· П — правая, Л — левая</span></p>
+    <div class="g4">${MEAS.slice(1,4).map(fld).join('')}</div>
+    <div class="g4">${MEAS.slice(4).map(fld).join('')}</div>`}
+    <div class="row" style="margin-top:12px"><button class="pri" data-act="saveCheck">Сохранить замер</button><span class="hint" style="margin:0">${wo?'Взвешивайтесь утром натощак, в одно и то же время.':'Взвешивайтесь утром натощак; обхваты — по сантиметровой ленте, в одних и тех же местах. Руку и бедро мерьте в самой широкой части, с обеих сторон.'}</span></div></article>`}
   <h3 class="sub">Вывод</h3><ul class="recs"><li><span class="tag ${TONE[an.state]}">${TAG[TONE[an.state]]}</span><div><b>${an.state==='adjust'?`Поправка калорий ${sg(an.adj)}%`:an.state==='ok'?'Всё идёт по плану':an.state==='recomp'?'Вес стоит, объёмы уходят':an.state==='adh'?'Сначала — режим':an.state==='floor'?'Не снижайте калории дальше':'Пока мало данных'}</b><p>${esc(an.text)}</p>
     ${an.state==='adjust'&&!readonly?`<div class="row" style="margin-top:10px"><button class="pri" data-act="applyAdj" data-id="${esc(m.id)}" data-v="${an.adj}">Применить: ${sg(an.adj)}% калорий</button></div>`:''}</div></li></ul>
   ${chart?`<h3 class="sub">Вес</h3>${chart}`:''}
-  </div><aside class="card"><p class="lab" style="margin-top:0">История замеров</p>${L.length?`<div class="scroll"><table class="cks"><thead><tr><th>Дата</th>${MEAS.map(([,l])=>`<th class="r">${l}</th>`).join('')}<th></th></tr></thead><tbody>${hist}</tbody></table></div>`:'<p class="hint">Пока пусто.</p>'}</aside></div>`;
+  </div><aside class="card"><p class="lab" style="margin-top:0">История замеров</p>${L.length?`<div class="scroll"><table class="cks"><thead><tr><th>Дата</th>${COLS.map(([,l])=>`<th class="r">${l}</th>`).join('')}<th></th></tr></thead><tbody>${hist}</tbody></table></div>${COLS.some(c=>c[1].endsWith('*'))?'<p class="hint" style="margin:8px 0 0">* Старые замеры без разделения на правую и левую сторону.</p>':''}`:'<p class="hint">Пока пусто.</p>'}</aside></div>`;
 }
 function weightTrend(m){
   const W=checks(m).filter(e=>num(e.weight)>0);if(!W.length)return null;
@@ -910,8 +944,8 @@ function personGoal(x,R){
   const recs=[],add=(lvl,title,text,btn)=>recs.push({lvl,title,text,btn});
   if(!t)add('todo','Задайте норму КБЖУ','Без нормы нельзя оценить питание.',{act:'goPtab',v:'goal',l:'Цель и норма'});
   if(reached&&goal!=='keep')add('ok','Целевой вес достигнут',`Сейчас ${fmt(cur,1)} кг при цели ${fmt(tw,1)} кг. Переключите цель на «Удержание», чтобы закрепить результат.`,{act:'setGoalKeep',l:'Перейти на удержание'});
-  if(!L.length)add('todo','Внесите первый замер','Вес и обхваты — точка отсчёта для прогресса.',{act:'goPtab',v:'check',l:'Внести замер'});
-  else if(due<=td)add('todo','Пора внести замеры',`Последний — ${shortD(L[L.length-1].date)}, отчёт ${m.checkFreq==='month'?'раз в месяц':'раз в неделю'}.`,{act:'goPtab',v:'check',l:'Внести замер'});
+  if(!L.length)add('todo','Внесите первый замер',wOnly(m)?'Вес — точка отсчёта для прогресса.':'Вес и обхваты — точка отсчёта для прогресса.',{act:'goPtab',v:'check',l:'Внести замер'});
+  else if(due<=td)add('todo',wOnly(m)?'Пора взвеситься':'Пора внести замеры',`Последний — ${shortD(L[L.length-1].date)}, отчёт ${m.checkFreq==='month'?'раз в месяц':'раз в неделю'}.`,{act:'goPtab',v:'check',l:'Внести замер'});
   if(an.state==='adjust')add('info',`Поправка калорий ${sg(an.adj)}%`,an.text,{act:'applyAdj',id:m.id,v:an.adj,l:`Применить ${sg(an.adj)}%`});
   else if(an.state==='adh'||an.state==='floor')add('warn',an.state==='adh'?'Сначала — режим':'Не снижайте калории дальше',an.text);
   else if(an.state==='ok'||an.state==='recomp')add('ok',an.state==='ok'?'Темп по плану':'Объёмы уходят',an.text);
@@ -921,19 +955,19 @@ function personGoal(x,R){
     if(t.p&&avg7.p<t.p*0.9)add('warn','Мало белка',`В среднем ${fmt(avg7.p)} из ${fmt(t.p)} г в день.`,{act:'goPtab',v:'week',l:'Анализ недели'})}
   if(!tw&&goal!=='keep')add('info','Задайте целевой вес','С ним появятся процент выполнения и прогноз даты.',{act:'goPtab',v:'goal',l:'Цель и норма'});
   const ord={todo:1,warn:2,info:3,ok:4};recs.sort((a,b)=>ord[a.lvl]-ord[b.lvl]);
-  const status=reached?['ok','Цель достигнута']:!t?['todo','Нет нормы']:!L.length?['todo','Нет замеров']:due<=td?['warn','Пора на замеры']:an.state==='adjust'?['info','Нужна корректировка']:an.state==='adh'?['warn','Держите норму']:wrong?['warn','Не к цели']:(an.state==='ok'||an.state==='recomp')?['ok','По плану']:['info','Мало данных'];
+  const status=reached?['ok','Цель достигнута']:!t?['todo','Нет нормы']:!L.length?['todo','Нет замеров']:due<=td?['warn',wOnly(m)?'Пора взвеситься':'Пора на замеры']:an.state==='adjust'?['info','Нужна корректировка']:an.state==='adh'?['warn','Держите норму']:wrong?['warn','Не к цели']:(an.state==='ok'||an.state==='recomp')?['ok','По плану']:['info','Мало данных'];
   return {m,t,tw,wt,cur,start,pct,reached,eta,slow,n7,avg7,streak,recs,status,L};
 }
 function vCeli(R){
   const TAG={todo:'Заполнить',warn:'Внимание',info:'Совет',ok:'Хорошо'};
   const people=R.people.map(x=>personGoal(x,R));
-  const card=g=>{const m=g.m,L=g.L,first=L[0],last=L[L.length-1],dwa=first&&last&&num(first.waist)&&num(last.waist)?num(last.waist)-num(first.waist):null,dhi=first&&last&&num(first.hips)&&num(last.hips)?num(last.hips)-num(first.hips):null;
+  const card=g=>{const m=g.m,L=g.L,first=L[0],last=L[L.length-1],cf=(k)=>{if(wOnly(m))return null;const a=L.find(e=>num(e[k])>0),b=[...L].reverse().find(e=>num(e[k])>0);return a&&b&&a!==b?num(b[k])-num(a[k]):null},dwa=cf('waist'),dhi=cf('hips');
     return `<article class="card gcard"><div class="head"><h3>${esc(m.name)}</h3><span class="tag ${g.status[0]}">${g.status[1]}</span></div>
-    <p class="hint" style="margin:0 0 12px">${goalName(m.goal)}${g.t?` · ${fmt(g.t.k)} ккал · Б ${fmt(g.t.p)} · Ж ${fmt(g.t.f)} · У ${fmt(g.t.c)}`:''}${num(m.adj)?` · поправка ${sg(num(m.adj))}%`:''}</p>
+    <p class="hint" style="margin:0 0 12px">${goalName(m.goal)}${g.t?` · ${fmt(g.t.k)}&nbsp;ккал · Б&nbsp;${fmt(g.t.p)} · Ж&nbsp;${fmt(g.t.f)} · У&nbsp;${fmt(g.t.c)}`:''}${num(m.adj)?` · поправка ${sg(num(m.adj))}%`:''}</p>
     <div class="gstats">
-      <div><span>Вес сейчас</span><b>${g.cur?fmt(g.cur,1)+' кг':'—'}</b>${g.start&&g.cur&&L.length>1?`<small>${sg(g.cur-g.start,1)} кг с ${esc(shortD(g.wt.start.date))}</small>`:''}</div>
+      <div><span>Вес сейчас</span><b>${g.cur?fmt(g.cur,1)+' кг':'—'}</b>${g.start&&g.cur&&L.length>1?`<small>${sg(g.cur-g.start,1)} кг с ${esc(dshort(g.wt.start.date))}</small>`:''}</div>
       <div><span>Цель</span><b>${g.tw?fmt(g.tw,1)+' кг':'не задана'}</b>${g.tw&&g.cur?`<small>${g.reached?'достигнута':`осталось ${fmt(Math.abs(g.tw-g.cur),1)} кг`}</small>`:''}</div>
-      <div><span>Темп</span><b>${g.wt&&g.wt.rate!=null?sg(g.wt.rate,2)+' кг/нед':'—'}</b>${g.eta?`<small>цель ≈ ${esc(dlabel(g.eta).split(', ')[1].split(' · ')[0])}</small>`:g.slow?'<small>слишком медленно для прогноза</small>':''}</div>
+      <div><span>Темп</span><b>${g.wt&&g.wt.rate!=null?sg(g.wt.rate,2)+' кг/нед':'—'}</b>${g.eta?`<small>цель ≈ ${esc(dshort(g.eta))}</small>`:g.slow?'<small>слишком медленно для прогноза</small>':''}</div>
       <div><span>Дневник</span><b>${g.n7} из 7 дней</b><small>${g.streak?`подряд: ${g.streak} дн.`:'серии нет'}</small></div>
     </div>
     ${g.pct!=null?`<div class="gprog"><div class="bar"><i style="width:${g.pct.toFixed(1)}%"></i></div><span>${fmt(g.pct)}% пути</span></div>`:''}
@@ -961,7 +995,7 @@ function vCeli(R){
 function vRashody(R){
   return `<section><h2>Платежи и расходы</h2><p class="hint">Сумма — за один платёж. «Раз в N мес»: 1 — каждый месяц, 3 — раз в квартал, 6 — раз в полгода, 12 — раз в год. Для БАДов: банки хватает на 60 дней — укажите 2.</p>
   <div class="cards ex">${SECS.map(([k,l])=>{const items=S.expenses.list.map((e,i)=>[e,i]).filter(([e])=>e.sec===k);
-    return `<article class="card"><div class="head"><h3>${l}</h3><span class="pill">${rub(R.sec[k])} в месяц</span></div>
+    return `<article class="card"><div class="head"><h3>${l}</h3><span class="pill">${rub(R.sec[k])}/мес</span></div>
     <table class="cm exp"><thead><tr><th>Статья</th><th class="r">Сумма, ₽</th><th class="r">Раз в N мес</th><th class="r">В месяц</th><th></th></tr></thead><tbody>
     ${items.map(([e,i])=>`<tr><td class="nl">${inp(`expenses.list.${i}.name`,e.name,{aria:'Статья',ph:'Название'})}</td><td class="r">${inp(`expenses.list.${i}.amount`,num(e.amount)||'',{n:true,miss:!num(e.amount),ph:'—',cls:'md',aria:'Сумма'})}</td><td class="r">${inp(`expenses.list.${i}.every`,num(e.every)||1,{n:true,cls:'sm',aria:'Раз в N месяцев'})}</td><td class="r">${rub(num(e.amount)/(num(e.every)||1))}</td><td class="nl">${delBtn('delExp',i)}</td></tr>`).join('')||'<tr><td colspan="5" class="hint">Пока пусто</td></tr>'}
     </tbody></table>${readonly?'':`<div class="row" style="margin-top:8px"><button data-act="addExp" data-sec="${k}">+ Статья</button></div>`}</article>`}).join('')}</div>
@@ -973,10 +1007,10 @@ function vParametry(){
   <div class="scroll"><table style="max-width:620px"><thead><tr><th>Цель</th><th class="r">Калории, %</th><th class="r">Белки, %</th><th class="r">Жиры, %</th></tr></thead><tbody>
   ${GOALS.map(([g,l])=>`<tr><td>${l}</td>${[['k','Калории'],['p','Белки'],['f','Жиры']].map(([k,a])=>`<td class="r">${inp(`settings.goals.${g}.${k}`,num(s.goals[g][k]),{n:true,cls:'sm',aria:`${l}: ${a}`})}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
   <section><h2>Доход и резервы</h2><div class="g3">
-  <label>Резерв на непредвиденное, % от расходов${inp('settings.reservePct',num(s.reservePct),{n:true})}</label>
-  <label>Накопления, % от дохода на руки${inp('settings.savingsPct',num(s.savingsPct),{n:true})}</label>
+  <label>Резерв, % от расходов${inp('settings.reservePct',num(s.reservePct),{n:true})}</label>
+  <label>Накопления, % от дохода${inp('settings.savingsPct',num(s.savingsPct),{n:true})}</label>
   <label>НДФЛ, %${inp('settings.taxPct',num(s.taxPct),{n:true})}</label>
-  <label>Дней в месяце для расчёта питания${inp('settings.days',num(s.days),{n:true})}</label></div>
+  <label>Дней в месяце (для питания)${inp('settings.days',num(s.days),{n:true})}</label></div>
   <p class="hint">Необходимый доход на руки = (расходы + резерв) ÷ (1 − доля накоплений). До вычета налога = доход на руки ÷ (1 − НДФЛ). Ставку налога сверьте со своим доходом.</p></section>
   ${STANDALONE?`<section><h2>Данные и резервная копия</h2><p class="hint">Тестовая версия хранит всё только в этом браузере. Сохраняйте резервную копию, чтобы не потерять данные при очистке браузера или перенести их на другое устройство.</p>
   <div class="row"><button class="pri" data-act="exportData">Сохранить резервную копию</button><button data-act="importData">Восстановить из файла</button><button class="danger" data-act="resetAll" data-arm="Удалить ВСЕ данные?">Начать с нуля</button></div></section>`:''}
@@ -1010,7 +1044,7 @@ function vWizard(){
       <label class="full">Активность${wzSel(`people.${i}.act`,String(o.act),ACT.map(([v,l])=>[String(v),l]))}</label>
       <p class="lab">Цель</p>${wzSeg(`people.${i}.goal`,o.goal,GOALS)}
       ${o.goal!=='keep'?`<label class="fld" style="margin-top:10px">Целевой вес, кг (необязательно)${wzField(`people.${i}.tw`,o.tw,{n:true})}</label>`:''}
-      <p class="hint" style="margin:10px 0 0">${b.k?`Базовая норма: ${fmt(b.k)} ккал · Б ${b.p} · Ж ${b.f} · У ${b.c}`:'Норма появится, когда будут возраст, рост и вес.'}</p></article>`}).join('')}
+      <p class="hint" style="margin:10px 0 0">${b.k?`Базовая норма: ${fmt(b.k)}&nbsp;ккал · Б&nbsp;${b.p} · Ж&nbsp;${b.f} · У&nbsp;${b.c}`:'Норма появится, когда будут возраст, рост и вес.'}</p></article>`}).join('')}
     <div class="row"><button data-act="wzAdd" data-k="people">+ Ещё человек</button></div>`;
   if(st===2)body=`<h2>Питомцы</h2><p class="hint">Для кошек и собак приложение посчитает суточную калорийность и граммы корма. Если питомцев нет — просто нажмите «Дальше».</p>
     ${wz.pets.map((o,i)=>`<article class="card wzcard"><div class="head"><label class="fld" style="max-width:none">Кличка${wzField(`pets.${i}.name`,o.name,{ph:'Например, Барсик'})}</label><button class="x" data-act="wzDel" data-k="pets" data-i="${i}" aria-label="Убрать">×</button></div>
@@ -1050,7 +1084,7 @@ function render(){
   const nm=S.members.list.map(m=>m.name).filter(Boolean);document.getElementById('who').textContent=nm.length?(nm.length>1?nm.slice(0,-1).join(', ')+' и '+nm[nm.length-1]:nm[0]):'Планнер расходов и питания';
   if(needWizard()){nav.innerHTML='';view.innerHTML=vWizard();return}
   const R=calc();
-  const sub=SET_R.includes(r)?`<div class="setnav"><p class="setlbl">Настройки — заполняются один раз, меняются по необходимости</p><div class="seg" role="tablist">${SET_R.map(k=>`<a role="tab" href="#${k}" aria-selected="${k===r}"${k===r?' aria-current="page"':''}>${ROUTES[k][0]}</a>`).join('')}</div></div>`:'';
+  const sub=SET_R.includes(r)?`<div class="setnav"><p class="setlbl">Настройки — заполняются один раз, меняются по необходимости</p><div class="seg" role="tablist">${SET_R.map(k=>`<a role="tab" href="#${k}" aria-selected="${k===r}"${k===r?' aria-current="page"':''}>${k==='semya'?'<span class="lg">Семья и питомцы</span><span class="sh">Семья</span>':ROUTES[k][0]}</a>`).join('')}</div></div>`:'';
   view.innerHTML=(note?`<p class="note">${esc(note)}</p>`:'')+(readonly?'<p class="note">Только просмотр: у вас нет права вносить изменения на этой странице.</p>':'')+sub+ROUTES[r][1](R);
   applyFilter();
   const sp=view.querySelector('.strip');if(sp)sp.scrollLeft=sp.scrollWidth;
@@ -1153,11 +1187,13 @@ const acts={
   weekNow(){curDate=today();watchDay()},
   weekDay(d){if(isDate(d.d)){curDate=d.d;ptab='day';watchDay()}},
   saveCheck(){const m=S.members.list.find(x=>x.id===curM);if(!m)return;const ds=(document.getElementById('ck_date')||{}).value;if(!isDate(ds)){flash='Укажите дату замера.';return}
-    const e={date:ds};let any=false;for(const [k] of MEAS){const v=num((document.getElementById('ck_'+k)||{}).value);if(v>0){e[k]=Math.round(v*10)/10;any=true}}
-    if(!any){flash='Впишите хотя бы вес или один обхват.';return}
+    const e={date:ds};let any=false;for(const [k] of measKeys(m)){const v=num((document.getElementById('ck_'+k)||{}).value);if(v>0){e[k]=Math.round(v*10)/10;any=true}}
+    if(!any){flash=wOnly(m)?'Впишите вес.':'Впишите хотя бы вес или один обхват.';return}
+    const prev=(S.checkins.by[m.id]||[]).find(x=>x.date===ds);if(prev)for(const k in prev)if(k!=='date'&&e[k]==null&&num(prev[k])>0)e[k]=prev[k];
     const by=S.checkins.by,L=(by[m.id]=(by[m.id]||[]).filter(x=>x.date!==ds));L.push(e);L.sort((a,b)=>a.date<b.date?-1:1);commit('checkins');
     if(e.weight&&ds>=L.filter(x=>num(x.weight)>0).map(x=>x.date).sort().pop()){m.weight=e.weight;commit('members')}
     flash=`Замер на ${shortD(ds)} сохранён.`},
+  measMode(d){const m=S.members.list.find(x=>x.id===d.id);if(!m||readonly)return;m.measMode=d.v==='weight'?'weight':'full';commit('members');flash=m.measMode==='weight'?`${m.name}: контроль только по весу. Обхваты не запрашиваются и не учитываются в советах.`:`${m.name}: снова отслеживаются вес и обхваты.`},
   delCheck(d){const L=S.checkins.by[curM]||[];S.checkins.by[curM]=L.filter(x=>x.date!==d.d);commit('checkins')},
   applyAdj(d){const m=S.members.list.find(x=>x.id===d.id);if(!m)return;m.adj=Math.max(-25,Math.min(25,num(m.adj)+(+d.v||0)));commit('members');flash=`Поправка калорий для ${m.name}: ${sg(m.adj)}%. Новая норма: ${fmt((target(m)||{}).k||0)} ккал.`},
   resetAdj(d){const m=S.members.list[d.i];if(m){m.adj=0;commit('members')}},
